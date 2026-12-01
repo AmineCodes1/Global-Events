@@ -1,0 +1,36 @@
+# Environment and secrets
+.env
+docker/.env
+**/local.settings.json
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Documentation excluded from the initial public repository
+docs/
+*.md
+
+# Local backups and runtime exports
+backup/
+**/backup/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Docker and NiFi
+*.log
+docker/nifi/drivers/*.jar
+nifi/repos/
+flowfile_repository/
+content_repository/
+provenance_repository/
+
+# Generated or large samples
+samples/*.big

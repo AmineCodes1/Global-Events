@@ -1,0 +1,31 @@
+country,continent
+"United States",North America
+"United States of America",North America
+Canada,North America
+Mexico,North America
+"United Kingdom",Europe
+Germany,Europe
+France,Europe
+Spain,Europe
+Portugal,Europe
+Italy,Europe
+Morocco,Africa
+Algeria,Africa
+Egypt,Africa
+South Africa,Africa
+Nigeria,Africa
+Kenya,Africa
+China,Asia
+Japan,Asia
+India,Asia
+Russia,Europe
+Turkey,Asia
+Israel,Asia
+"United Arab Emirates",Asia
+Australia,Oceania
+"New Zealand",Oceania
+Brazil,South America
+Argentina,South America
+Chile,South America
+Colombia,South America
+Unknown,Unknown
