@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: Global Events
+    orgId: 1
+    folder: Global Events
+    type: file
+    disableDeletion: false
+    # Use polling so Grafana notices dashboard changes on the Docker bind mount.
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/provisioning/dashboards

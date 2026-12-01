@@ -1,0 +1,235 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": true,
+  "panels": [
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 14, "w": 18, "x": 0, "y": 0},
+      "id": 1,
+      "title": "Global Events",
+      "type": "geomap",
+      "description": "Flights use triangle markers, weather uses square markers, and earthquakes use circles scaled by magnitude. Hover a weather marker for temperature, wind, and precipitation; fires are shown as a heatmap.",
+      "options": {
+        "view": {"id": "zero", "lat": 20, "lon": 0, "zoom": 1},
+        "basemap": {"name": "Open Street Map", "type": "osm-standard", "config": {}},
+        "tooltip": {"mode": "details"},
+        "layers": [
+          {
+            "name": "Flights",
+            "type": "markers",
+            "config": {"style": {"size": {"fixed": 3, "min": 2, "max": 15}, "color": {"field": "baro_altitude_m", "fixed": "blue"}, "symbol": {"mode": "fixed", "fixed": "img/icons/marker/triangle.svg"}}},
+            "tooltip": true,
+            "location": {"mode": "auto"},
+            "filterData": {"id": "byRefId", "options": "flights"}
+          },
+          {
+            "name": "Earthquakes",
+            "type": "markers",
+            "config": {"style": {"size": {"field": "mag", "fixed": 5, "min": 4, "max": 20}, "color": {"field": "mag", "fixed": "red"}}},
+            "tooltip": true,
+            "location": {"mode": "auto"},
+            "filterData": {"id": "byRefId", "options": "quakes"}
+          },
+          {
+            "name": "Fires",
+            "type": "heatmap",
+            "config": {"radius": 8, "blur": 15, "weight": {"field": "frp", "fixed": 1, "min": 0, "max": 1}},
+            "opacity": 0.7,
+            "tooltip": true,
+            "location": {"mode": "auto"},
+            "filterData": {"id": "byRefId", "options": "fires"}
+          },
+          {
+            "name": "Weather",
+            "type": "markers",
+            "config": {"style": {"size": {"fixed": 6, "min": 4, "max": 15}, "color": {"field": "temperature_c", "fixed": "orange"}, "symbol": {"mode": "fixed", "fixed": "img/icons/marker/square.svg"}}},
+            "tooltip": true,
+            "location": {"mode": "auto"},
+            "filterData": {"id": "byRefId", "options": "weather"}
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "continuous-BlYlRd"},
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 80}]}
+        },
+        "overrides": []
+      },
+      "targets": [
+        {"refId": "flights", "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"}, "rawQuery": true, "editorMode": "code", "format": "table", "rawSql": "SELECT latitude, longitude, callsign, baro_altitude_m FROM flights_latest WHERE last_contact > now() - interval '5 minutes' AND NOT on_ground AND ('$continent' = 'All' OR continent = '$continent') LIMIT 4000"},
+        {"refId": "quakes", "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"}, "rawQuery": true, "editorMode": "code", "format": "table", "rawSql": "SELECT latitude, longitude, mag, place FROM earthquakes WHERE event_time > now() - interval '24 hours'"},
+        {"refId": "fires", "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"}, "rawQuery": true, "editorMode": "code", "format": "table", "rawSql": "SELECT latitude, longitude, frp FROM fires WHERE acq_datetime > now() - interval '24 hours'"},
+        {"refId": "weather", "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"}, "rawQuery": true, "editorMode": "code", "format": "table", "rawSql": "SELECT latitude, longitude, temperature_c, wind_speed_ms, precipitation_mm FROM weather_current WHERE observed_at > now() - interval '24 hours'"}
+      ]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 7, "w": 6, "x": 18, "y": 0},
+      "id": 2,
+      "title": "Latest Alerts",
+      "type": "table",
+      "targets": [{"refId": "A", "rawQuery": true, "editorMode": "code", "format": "table", "rawSql": "SELECT created_at, severity, alert_type, title, message FROM alerts ORDER BY created_at DESC LIMIT 10"}]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 7, "w": 24, "x": 0, "y": 34},
+      "id": 3,
+      "title": "Flights by Continent",
+      "type": "barchart",
+      "targets": [{"refId": "A", "rawQuery": true, "editorMode": "code", "format": "table", "rawSql": "SELECT continent, flights FROM v_flights_by_continent"}]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 7, "w": 24, "x": 0, "y": 19},
+      "id": 4,
+      "title": "Pipeline Health",
+      "type": "table",
+      "targets": [{"refId": "A", "rawQuery": true, "editorMode": "code", "format": "table", "rawSql": "SELECT DISTINCT ON (source) source, status, records, bytes, batch_at FROM pipeline_metrics ORDER BY source, batch_at DESC"}]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 7, "w": 6, "x": 18, "y": 7},
+      "id": 9,
+      "title": "City Temperatures",
+      "type": "table",
+      "targets": [{
+        "refId": "A",
+        "rawQuery": true,
+        "editorMode": "code",
+        "format": "table",
+        "rawSql": "SELECT city || ': ' || to_char(temperature_c, 'FM999990.0') || ' °C' AS city_temperature FROM weather_current WHERE city IN ('Casablanca', 'New York', 'London', 'Paris', 'Tokyo', 'Sydney') AND observed_at > now() - interval '24 hours' ORDER BY city"
+      }]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 26},
+      "id": 10,
+      "title": "Earthquake Weather Enrichment",
+      "type": "table",
+      "targets": [{
+        "refId": "A",
+        "rawQuery": true,
+        "editorMode": "code",
+        "format": "table",
+        "rawSql": "SELECT e.event_time, e.mag, e.place, w.temperature_c, w.wind_speed_ms, w.precipitation_mm FROM earthquakes e LEFT JOIN quake_weather w ON w.quake_id = e.id WHERE e.event_time > now() - interval '24 hours' ORDER BY e.event_time DESC LIMIT 20"
+      }]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 14},
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto"
+      },
+      "title": "Aircraft Airborne Now",
+      "type": "stat",
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+        "rawQuery": true,
+        "editorMode": "code",
+        "format": "table",
+        "rawSql": "SELECT count(*) AS aircraft FROM flights_latest WHERE last_contact > now() - interval '5 minutes' AND NOT on_ground"
+      }]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 5, "w": 6, "x": 6, "y": 14},
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto"
+      },
+      "title": "Earthquakes (24h)",
+      "type": "stat",
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+        "rawQuery": true,
+        "editorMode": "code",
+        "format": "table",
+        "rawSql": "SELECT count(*) AS quakes FROM earthquakes WHERE event_time > now() - interval '24 hours'"
+      }]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 5, "w": 6, "x": 12, "y": 14},
+      "id": 7,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto"
+      },
+      "title": "Maximum Magnitude (24h)",
+      "type": "stat",
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+        "rawQuery": true,
+        "editorMode": "code",
+        "format": "table",
+        "rawSql": "SELECT coalesce(max(mag), 0) AS max_magnitude FROM earthquakes WHERE event_time > now() - interval '24 hours'"
+      }]
+    },
+    {
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+      "gridPos": {"h": 5, "w": 6, "x": 18, "y": 14},
+      "id": 8,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto"
+      },
+      "title": "Fire Detections (24h)",
+      "type": "stat",
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "grafana-postgresql-datasource", "uid": "postgres-events"},
+        "rawQuery": true,
+        "editorMode": "code",
+        "format": "table",
+        "rawSql": "SELECT count(*) AS fires FROM fires WHERE acq_datetime > now() - interval '24 hours'"
+      }]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["nifi", "lakehouse"],
+  "templating": {
+    "list": [
+      {
+        "name": "continent",
+        "type": "custom",
+        "query": "All,Europe,North America,South America,Asia,Africa,Oceania,Unknown",
+        "current": {"text": "All", "value": "All"},
+        "includeAll": false
+      }
+    ]
+  },
+  "time": {"from": "now-6h", "to": "now"},
+  "timezone": "UTC",
+  "title": "Global Events Lakehouse",
+  "uid": "global-events",
+  "version": 3
+}
