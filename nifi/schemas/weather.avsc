@@ -1,0 +1,15 @@
+{
+  "type":"record","name":"Weather","namespace":"events",
+  "fields":[
+    {"name":"location_id","type":["null","string"],"default":null},
+    {"name":"city","type":["null","string"],"default":null},
+    {"name":"country","type":["null","string"],"default":null},
+    {"name":"latitude","type":["null","double"],"default":null},
+    {"name":"longitude","type":["null","double"],"default":null},
+    {"name":"temperature_c","type":["null","double"],"default":null},
+    {"name":"wind_speed_ms","type":["null","double"],"default":null},
+    {"name":"precipitation_mm","type":["null","double"],"default":null},
+    {"name":"weather_code","type":["null","int"],"default":null},
+    {"name":"observed_at_text","type":["null","string"],"default":null}
+  ]
+}

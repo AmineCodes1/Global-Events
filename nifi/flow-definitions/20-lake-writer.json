@@ -1,0 +1,170 @@
+{
+  "flowContents": {
+    "identifier": "01e091a2-0fc0-3d62-a43e-0ea7c913e297",
+    "instanceIdentifier": "0fb36c24-01a2-1000-5612-257a03d34195",
+    "name": "20-Lake-Writer",
+    "comments": "",
+    "position": {
+      "x": 500.0,
+      "y": 450.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [],
+    "labels": [],
+    "funnels": [],
+    "controllerServices": [],
+    "parameterContextName": "events-params",
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "INHERITED",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP"
+  },
+  "externalControllerServices": {},
+  "parameterContexts": {
+    "events-params": {
+      "name": "events-params",
+      "parameters": [
+        {
+          "name": "pg.password",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.account.name",
+          "sensitive": true,
+          "provided": false,
+          "value": "nifistorage1"
+        },
+        {
+          "name": "firms.map.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "usgs.feed",
+          "sensitive": false,
+          "provided": false,
+          "value": "all_hour.geojson"
+        },
+        {
+          "name": "opensky.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://opensky-network.org/api"
+        },
+        {
+          "name": "alert.function.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "firms.area",
+          "sensitive": false,
+          "provided": false,
+          "value": "world"
+        },
+        {
+          "name": "firms.source",
+          "sensitive": false,
+          "provided": false,
+          "value": "VIIRS_SNPP_NRT"
+        },
+        {
+          "name": "openmeteo.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://api.open-meteo.com/v1/forecast"
+        },
+        {
+          "name": "quake.alert.min.mag",
+          "sensitive": false,
+          "provided": false,
+          "value": "5.5"
+        },
+        {
+          "name": "opensky.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "pg.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "jdbc:postgresql://postgres:5432/events"
+        },
+        {
+          "name": "opensky.token.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
+        },
+        {
+          "name": "usgs.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary"
+        },
+        {
+          "name": "adls.tenant.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "opensky.client.id",
+          "sensitive": false,
+          "provided": false,
+          "value": "amine_777-api-client"
+        },
+        {
+          "name": "pg.user",
+          "sensitive": false,
+          "provided": false,
+          "value": "nifi_writer"
+        },
+        {
+          "name": "archive.enabled",
+          "sensitive": false,
+          "provided": false,
+          "value": "true"
+        },
+        {
+          "name": "firms.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "http://mock-api:9000/firms-live"
+        },
+        {
+          "name": "alert.function.url",
+          "sensitive": false,
+          "provided": false,
+          "value": ""
+        }
+      ],
+      "inheritedParameterContexts": [],
+      "componentType": "PARAMETER_CONTEXT"
+    }
+  },
+  "flowEncodingVersion": "1.0",
+  "parameterProviders": {},
+  "latest": false
+}

@@ -1,0 +1,4048 @@
+{
+  "flowContents": {
+    "identifier": "ff13ca68-7dde-3f89-b533-331948e206d5",
+    "instanceIdentifier": "0fb359a7-01a2-1000-3287-c5953e64a501",
+    "name": "13-Ingest-OpenMeteo",
+    "comments": "",
+    "position": {
+      "x": 0.0,
+      "y": 450.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "38fdbd55-5ba5-3535-a15e-2f25df1030f1",
+        "instanceIdentifier": "105434a8-01a2-1000-d12e-64ad871e31e6",
+        "name": "Write 13-Ingest-OpenMeteo silver Parquet to ADLS",
+        "comments": "",
+        "position": {
+          "x": 1050.0,
+          "y": 570.0
+        },
+        "type": "org.apache.nifi.processors.azure.storage.PutAzureDataLakeStorage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-azure-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Base Temporary Path": "",
+          "Writing Strategy": "SIMPLE_WRITE",
+          "proxy-configuration-service": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Filesystem Name": "silver",
+          "File Name": "${UUID()}.parquet",
+          "File Resource Service": null,
+          "ADLS Credentials": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+          "Directory Name": "openmeteo/dt=${now():format('yyyy-MM-dd','UTC')}/hour=${now():format('HH','UTC')}",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Base Temporary Path": {
+            "name": "Base Temporary Path",
+            "displayName": "Base Temporary Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Writing Strategy": {
+            "name": "Writing Strategy",
+            "displayName": "Writing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Filesystem Name": {
+            "name": "Filesystem Name",
+            "displayName": "Filesystem Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Name": {
+            "name": "File Name",
+            "displayName": "File Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ADLS Credentials": {
+            "name": "ADLS Credentials",
+            "displayName": "ADLS Credentials",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory Name": {
+            "name": "Directory Name",
+            "displayName": "Directory Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "e8db2f17-f415-3b57-8a0b-d25f9422aec1",
+        "instanceIdentifier": "105a097e-01a2-1000-0e7d-ec04d4fb8c5d",
+        "name": "Store openmeteo pipeline metric",
+        "comments": "",
+        "position": {
+          "x": 1800.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.PutDatabaseRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "put-db-record-allow-multiple-statements": "false",
+          "put-db-record-schema-name": null,
+          "put-db-record-field-containing-sql": null,
+          "put-db-record-unmatched-column-behavior": "Fail on Unmatched Columns",
+          "Delete Keys": null,
+          "put-db-record-catalog-name": null,
+          "put-db-record-statement-type": "INSERT",
+          "put-db-record-update-keys": null,
+          "put-db-record-quoted-identifiers": "false",
+          "put-db-record-unmatched-field-behavior": "Ignore Unmatched Fields",
+          "put-db-record-max-batch-size": "1000",
+          "Database Dialect Service": "ca198f92-322f-398c-8260-a51e6a441c3b",
+          "Data Record Path": null,
+          "database-session-autocommit": "false",
+          "table-schema-cache-size": "100",
+          "put-db-record-quoted-table-identifiers": "false",
+          "Statement Type Record Path": null,
+          "Column Name Translation Pattern": null,
+          "put-db-record-translate-field-names": "false",
+          "put-db-record-dcbp-service": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+          "put-db-record-query-timeout": "0 seconds",
+          "Column Name Translation Strategy": "REMOVE_UNDERSCORE",
+          "rollback-on-failure": "false",
+          "put-db-record-binary-format": "UTF-8",
+          "db-type": "PostgreSQL",
+          "put-db-record-table-name": "pipeline_metrics",
+          "put-db-record-record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "put-db-record-allow-multiple-statements": {
+            "name": "put-db-record-allow-multiple-statements",
+            "displayName": "Allow Multiple SQL Statements",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-schema-name": {
+            "name": "put-db-record-schema-name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-field-containing-sql": {
+            "name": "put-db-record-field-containing-sql",
+            "displayName": "Field Containing SQL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-column-behavior": {
+            "name": "put-db-record-unmatched-column-behavior",
+            "displayName": "Unmatched Column Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Delete Keys": {
+            "name": "Delete Keys",
+            "displayName": "Delete Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-catalog-name": {
+            "name": "put-db-record-catalog-name",
+            "displayName": "Database Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-statement-type": {
+            "name": "put-db-record-statement-type",
+            "displayName": "Statement Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-update-keys": {
+            "name": "put-db-record-update-keys",
+            "displayName": "Update Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-identifiers": {
+            "name": "put-db-record-quoted-identifiers",
+            "displayName": "Quote Column Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-field-behavior": {
+            "name": "put-db-record-unmatched-field-behavior",
+            "displayName": "Unmatched Field Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-max-batch-size": {
+            "name": "put-db-record-max-batch-size",
+            "displayName": "Maximum Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Database Dialect Service": {
+            "name": "Database Dialect Service",
+            "displayName": "Database Dialect Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Data Record Path": {
+            "name": "Data Record Path",
+            "displayName": "Data Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "database-session-autocommit": {
+            "name": "database-session-autocommit",
+            "displayName": "Database Session AutoCommit",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "table-schema-cache-size": {
+            "name": "table-schema-cache-size",
+            "displayName": "Table Schema Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-table-identifiers": {
+            "name": "put-db-record-quoted-table-identifiers",
+            "displayName": "Quote Table Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Statement Type Record Path": {
+            "name": "Statement Type Record Path",
+            "displayName": "Statement Type Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Pattern": {
+            "name": "Column Name Translation Pattern",
+            "displayName": "Column Name Translation Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-translate-field-names": {
+            "name": "put-db-record-translate-field-names",
+            "displayName": "Translate Field Names",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-dcbp-service": {
+            "name": "put-db-record-dcbp-service",
+            "displayName": "Database Connection Pooling Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-query-timeout": {
+            "name": "put-db-record-query-timeout",
+            "displayName": "Max Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Strategy": {
+            "name": "Column Name Translation Strategy",
+            "displayName": "Column Name Translation Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "rollback-on-failure": {
+            "name": "rollback-on-failure",
+            "displayName": "Rollback On Failure",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-binary-format": {
+            "name": "put-db-record-binary-format",
+            "displayName": "Binary String Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "db-type": {
+            "name": "db-type",
+            "displayName": "Database Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-table-name": {
+            "name": "put-db-record-table-name",
+            "displayName": "Table Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-record-reader": {
+            "name": "put-db-record-record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "7a04dbb8-9986-34c4-9d7c-3dea9bcc1ec9",
+        "instanceIdentifier": "105a093a-01a2-1000-b958-35b4eea35f5c",
+        "name": "Read openmeteo metric count",
+        "comments": "",
+        "position": {
+          "x": 1200.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "Max String Length": "20 MB",
+          "records": "$[0].records",
+          "Return Type": "scalar",
+          "Null Value Representation": "empty string",
+          "Path Not Found Behavior": "ignore"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "records": {
+            "name": "records",
+            "displayName": "records",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "9ee1e0df-4e13-3ace-b7bf-1340f212c69d",
+        "instanceIdentifier": "0fcc0268-01a2-1000-744c-83efab3f97af",
+        "name": "Retry weather DB write",
+        "comments": "",
+        "position": {
+          "x": 2200.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "penalize-retries": "true",
+          "maximum-retries": "3",
+          "Fail on Non-numerical Overwrite": "false",
+          "reuse-mode": "fail",
+          "retry-attribute": "flowfile.retries"
+        },
+        "propertyDescriptors": {
+          "penalize-retries": {
+            "name": "penalize-retries",
+            "displayName": "Penalize Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "maximum-retries": {
+            "name": "maximum-retries",
+            "displayName": "Maximum Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Fail on Non-numerical Overwrite": {
+            "name": "Fail on Non-numerical Overwrite",
+            "displayName": "Fail on Non-numerical Overwrite",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "reuse-mode": {
+            "name": "reuse-mode",
+            "displayName": "Reuse Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "retry-attribute": {
+            "name": "retry-attribute",
+            "displayName": "Retry Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "c0ea79c7-0982-3854-a9f7-244ed8c2f500",
+        "instanceIdentifier": "0fcbb0c8-01a2-1000-57b4-2c55c3184537",
+        "name": "Generate 10-minute weather tick",
+        "comments": "",
+        "position": {
+          "x": 100.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.GenerateFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "character-set": "UTF-8",
+          "File Size": "0B",
+          "mime-type": null,
+          "generate-ff-custom-text": null,
+          "Batch Size": "1",
+          "Unique FlowFiles": "false",
+          "schedulingPeriod": "10 min",
+          "Data Format": "Text"
+        },
+        "propertyDescriptors": {
+          "character-set": {
+            "name": "character-set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Size": {
+            "name": "File Size",
+            "displayName": "File Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "mime-type": {
+            "name": "mime-type",
+            "displayName": "Mime Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "generate-ff-custom-text": {
+            "name": "generate-ff-custom-text",
+            "displayName": "Custom Text",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Batch Size": {
+            "name": "Batch Size",
+            "displayName": "Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Unique FlowFiles": {
+            "name": "Unique FlowFiles",
+            "displayName": "Unique FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schedulingPeriod": {
+            "name": "schedulingPeriod",
+            "displayName": "schedulingPeriod",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Data Format": {
+            "name": "Data Format",
+            "displayName": "Data Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "10 min",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "3a094754-255f-3f39-97b4-f872e1e91200",
+        "instanceIdentifier": "105a08fe-01a2-1000-9e8c-9e60c3b77921",
+        "name": "Capture openmeteo batch metrics",
+        "comments": "",
+        "position": {
+          "x": 800.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "bytes": "${fileSize}",
+          "source": "openmeteo",
+          "Stateful Variables Initial Value": null,
+          "status": "ok"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "bytes": {
+            "name": "bytes",
+            "displayName": "bytes",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "source": {
+            "name": "source",
+            "displayName": "source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "status": {
+            "name": "status",
+            "displayName": "status",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "a1e1bfce-c60a-3bc6-b030-a6c656f24f6c",
+        "instanceIdentifier": "1017bfa5-01a2-1000-fb1a-5aee20135fc2",
+        "name": "Gzip openmeteo raw response",
+        "comments": "",
+        "position": {
+          "x": 980.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.standard.CompressContent",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Compression Format": "gzip",
+          "Mode": "compress",
+          "Compression Level": "5",
+          "Update Filename": "true"
+        },
+        "propertyDescriptors": {
+          "Compression Format": {
+            "name": "Compression Format",
+            "displayName": "Compression Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Mode": {
+            "name": "Mode",
+            "displayName": "Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Compression Level": {
+            "name": "Compression Level",
+            "displayName": "Compression Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Update Filename": {
+            "name": "Update Filename",
+            "displayName": "Update Filename",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "3cb2c51e-ebcd-3637-a945-fb345ecd8fa0",
+        "instanceIdentifier": "105a091e-01a2-1000-b5ab-9b47529894e9",
+        "name": "Count openmeteo source records",
+        "comments": "",
+        "position": {
+          "x": 1000.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "dbf-default-precision": "10",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "include-zero-record-flowfiles": "true",
+          "metrics": "SELECT COUNT(*) AS records FROM FLOWFILE",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "metrics": {
+            "name": "metrics",
+            "displayName": "metrics",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "a6111723-6785-3b77-86ed-2b9f52f843f9",
+        "instanceIdentifier": "0fcbef95-01a2-1000-8f4d-811744cad8dc",
+        "name": "Upsert current weather",
+        "comments": "",
+        "position": {
+          "x": 2200.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.PutDatabaseRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "put-db-record-allow-multiple-statements": "false",
+          "put-db-record-schema-name": null,
+          "put-db-record-field-containing-sql": null,
+          "put-db-record-unmatched-column-behavior": "Fail on Unmatched Columns",
+          "Delete Keys": null,
+          "put-db-record-catalog-name": null,
+          "put-db-record-statement-type": "UPSERT",
+          "put-db-record-update-keys": "location_id",
+          "put-db-record-quoted-identifiers": "false",
+          "put-db-record-unmatched-field-behavior": "Ignore Unmatched Fields",
+          "put-db-record-max-batch-size": "1000",
+          "Database Dialect Service": "ca198f92-322f-398c-8260-a51e6a441c3b",
+          "Data Record Path": null,
+          "database-session-autocommit": "false",
+          "table-schema-cache-size": "100",
+          "put-db-record-quoted-table-identifiers": "false",
+          "Statement Type Record Path": null,
+          "Column Name Translation Pattern": null,
+          "put-db-record-translate-field-names": "false",
+          "put-db-record-dcbp-service": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+          "put-db-record-query-timeout": "0 seconds",
+          "Column Name Translation Strategy": "REMOVE_UNDERSCORE",
+          "rollback-on-failure": "false",
+          "put-db-record-binary-format": "UTF-8",
+          "db-type": "PostgreSQL",
+          "put-db-record-table-name": "weather_current",
+          "put-db-record-record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "put-db-record-allow-multiple-statements": {
+            "name": "put-db-record-allow-multiple-statements",
+            "displayName": "Allow Multiple SQL Statements",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-schema-name": {
+            "name": "put-db-record-schema-name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-field-containing-sql": {
+            "name": "put-db-record-field-containing-sql",
+            "displayName": "Field Containing SQL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-column-behavior": {
+            "name": "put-db-record-unmatched-column-behavior",
+            "displayName": "Unmatched Column Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Delete Keys": {
+            "name": "Delete Keys",
+            "displayName": "Delete Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-catalog-name": {
+            "name": "put-db-record-catalog-name",
+            "displayName": "Database Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-statement-type": {
+            "name": "put-db-record-statement-type",
+            "displayName": "Statement Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-update-keys": {
+            "name": "put-db-record-update-keys",
+            "displayName": "Update Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-identifiers": {
+            "name": "put-db-record-quoted-identifiers",
+            "displayName": "Quote Column Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-field-behavior": {
+            "name": "put-db-record-unmatched-field-behavior",
+            "displayName": "Unmatched Field Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-max-batch-size": {
+            "name": "put-db-record-max-batch-size",
+            "displayName": "Maximum Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Database Dialect Service": {
+            "name": "Database Dialect Service",
+            "displayName": "Database Dialect Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Data Record Path": {
+            "name": "Data Record Path",
+            "displayName": "Data Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "database-session-autocommit": {
+            "name": "database-session-autocommit",
+            "displayName": "Database Session AutoCommit",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "table-schema-cache-size": {
+            "name": "table-schema-cache-size",
+            "displayName": "Table Schema Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-table-identifiers": {
+            "name": "put-db-record-quoted-table-identifiers",
+            "displayName": "Quote Table Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Statement Type Record Path": {
+            "name": "Statement Type Record Path",
+            "displayName": "Statement Type Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Pattern": {
+            "name": "Column Name Translation Pattern",
+            "displayName": "Column Name Translation Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-translate-field-names": {
+            "name": "put-db-record-translate-field-names",
+            "displayName": "Translate Field Names",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-dcbp-service": {
+            "name": "put-db-record-dcbp-service",
+            "displayName": "Database Connection Pooling Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-query-timeout": {
+            "name": "put-db-record-query-timeout",
+            "displayName": "Max Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Strategy": {
+            "name": "Column Name Translation Strategy",
+            "displayName": "Column Name Translation Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "rollback-on-failure": {
+            "name": "rollback-on-failure",
+            "displayName": "Rollback On Failure",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-binary-format": {
+            "name": "put-db-record-binary-format",
+            "displayName": "Binary String Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "db-type": {
+            "name": "db-type",
+            "displayName": "Database Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-table-name": {
+            "name": "put-db-record-table-name",
+            "displayName": "Table Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-record-reader": {
+            "name": "put-db-record-record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "6fc3352c-6d26-36ad-a98a-fd794d8d692e",
+        "instanceIdentifier": "1017bf89-01a2-1000-e0d5-b4376bcde0b1",
+        "name": "Prepare openmeteo bronze path",
+        "comments": "",
+        "position": {
+          "x": 760.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "path": "bronze/openmeteo/dt=${now():format('yyyy-MM-dd','UTC')}/hour=${now():format('HH','UTC')}",
+          "Delete Attributes Expression": null,
+          "filename": "${UUID()}.json",
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "Stateful Variables Initial Value": null
+        },
+        "propertyDescriptors": {
+          "path": {
+            "name": "path",
+            "displayName": "path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "filename": {
+            "name": "filename",
+            "displayName": "filename",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "c8790ce3-783e-398b-af76-874b83a59e48",
+        "instanceIdentifier": "10543476-01a2-1000-f6e6-09fba8f1735b",
+        "name": "Convert 13-Ingest-OpenMeteo records to Parquet",
+        "comments": "",
+        "position": {
+          "x": 750.0,
+          "y": 570.0
+        },
+        "type": "org.apache.nifi.processors.standard.ConvertRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Include Zero Record FlowFiles": "false",
+          "Record Writer": "2e6a6dab-d16f-3060-8301-0aef2e32a1d8",
+          "Record Reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "Include Zero Record FlowFiles": {
+            "name": "Include Zero Record FlowFiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Reader": {
+            "name": "Record Reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "41da67e8-8cfb-3c92-8e7e-dfa4822077c3",
+        "instanceIdentifier": "0fcbcb22-01a2-1000-597c-f68e2c5f7408",
+        "name": "Extract city attributes",
+        "comments": "",
+        "position": {
+          "x": 1000.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "country": "$.country",
+          "Max String Length": "20 MB",
+          "city": "$.city",
+          "Return Type": "scalar",
+          "latitude": "$.latitude",
+          "Null Value Representation": "empty string",
+          "location_id": "$.location_id",
+          "Path Not Found Behavior": "skip",
+          "longitude": "$.longitude"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "country": {
+            "name": "country",
+            "displayName": "country",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "city": {
+            "name": "city",
+            "displayName": "city",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "latitude": {
+            "name": "latitude",
+            "displayName": "latitude",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "location_id": {
+            "name": "location_id",
+            "displayName": "location_id",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "longitude": {
+            "name": "longitude",
+            "displayName": "longitude",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "6ef600d7-7543-3971-89e6-3b9492641274",
+        "instanceIdentifier": "0fcbc24f-01a2-1000-1e54-da9eee93ee9f",
+        "name": "Split one city per FlowFile",
+        "comments": "",
+        "position": {
+          "x": 700.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.SplitRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Record Writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "Record Reader": "7d866e70-9344-3a9a-8cab-b536fb25e0e5",
+          "Records Per Split": "1"
+        },
+        "propertyDescriptors": {
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Reader": {
+            "name": "Record Reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Records Per Split": {
+            "name": "Records Per Split",
+            "displayName": "Records Per Split",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "8b60d798-a701-30fb-8882-131ba2cc69c5",
+        "instanceIdentifier": "0fcbddd1-01a2-1000-2706-d12a200a103a",
+        "name": "Extract current weather",
+        "comments": "",
+        "position": {
+          "x": 1600.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "wind_speed_ms": "$.current.wind_speed_10m",
+          "Max String Length": "20 MB",
+          "Return Type": "scalar",
+          "temperature_c": "$.current.temperature_2m",
+          "observed_at_text": "$.current.time",
+          "Null Value Representation": "empty string",
+          "precipitation_mm": "$.current.precipitation",
+          "weather_code": "$.current.weather_code",
+          "Path Not Found Behavior": "skip"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "wind_speed_ms": {
+            "name": "wind_speed_ms",
+            "displayName": "wind_speed_ms",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "temperature_c": {
+            "name": "temperature_c",
+            "displayName": "temperature_c",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "observed_at_text": {
+            "name": "observed_at_text",
+            "displayName": "observed_at_text",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "precipitation_mm": {
+            "name": "precipitation_mm",
+            "displayName": "precipitation_mm",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "weather_code": {
+            "name": "weather_code",
+            "displayName": "weather_code",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "7f872a68-5485-36f6-bde2-fa71ee20ff4f",
+        "instanceIdentifier": "0fce05c5-01a2-1000-76e2-936b035eb553",
+        "name": "Shape current weather record",
+        "comments": "",
+        "position": {
+          "x": 2050.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "dbf-default-precision": "10",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "weather": "SELECT location_id, city, country,\n       CAST(latitude AS DOUBLE) AS latitude,\n       CAST(longitude AS DOUBLE) AS longitude,\n       CAST(temperature_c AS DOUBLE) AS temperature_c,\n       CAST(wind_speed_ms AS DOUBLE) AS wind_speed_ms,\n       CAST(precipitation_mm AS DOUBLE) AS precipitation_mm,\n       CAST(weather_code AS INTEGER) AS weather_code,\n       observed_at_text\nFROM FLOWFILE",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "include-zero-record-flowfiles": "true",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "weather": {
+            "name": "weather",
+            "displayName": "weather",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "12c633e4-06f4-30a5-b88f-dacbb67bedf5",
+        "instanceIdentifier": "105a095b-01a2-1000-606b-e052b79f928f",
+        "name": "Serialize openmeteo pipeline metric",
+        "comments": "",
+        "position": {
+          "x": 1600.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.AttributesToJSON",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "attributes-to-json-regex": null,
+          "Destination": "flowfile-content",
+          "Null Value": "false",
+          "Attributes List": "source,status,records,bytes",
+          "Pretty Print": "false",
+          "Include Core Attributes": "false",
+          "JSON Handling Strategy": "ESCAPED"
+        },
+        "propertyDescriptors": {
+          "attributes-to-json-regex": {
+            "name": "attributes-to-json-regex",
+            "displayName": "Attributes Regular Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value": {
+            "name": "Null Value",
+            "displayName": "Null Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Attributes List": {
+            "name": "Attributes List",
+            "displayName": "Attributes List",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Pretty Print": {
+            "name": "Pretty Print",
+            "displayName": "Pretty Print",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Include Core Attributes": {
+            "name": "Include Core Attributes",
+            "displayName": "Include Core Attributes",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "JSON Handling Strategy": {
+            "name": "JSON Handling Strategy",
+            "displayName": "JSON Handling Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "e9b9a53f-79f6-3ebd-9b4c-ccabeeb0d3dc",
+        "instanceIdentifier": "0fcbf8cf-01a2-1000-bd25-c6b1bfc621cc",
+        "name": "Retry Open-Meteo request",
+        "comments": "",
+        "position": {
+          "x": 1300.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "penalize-retries": "true",
+          "maximum-retries": "3",
+          "Fail on Non-numerical Overwrite": "false",
+          "reuse-mode": "fail",
+          "retry-attribute": "flowfile.retries"
+        },
+        "propertyDescriptors": {
+          "penalize-retries": {
+            "name": "penalize-retries",
+            "displayName": "Penalize Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "maximum-retries": {
+            "name": "maximum-retries",
+            "displayName": "Maximum Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Fail on Non-numerical Overwrite": {
+            "name": "Fail on Non-numerical Overwrite",
+            "displayName": "Fail on Non-numerical Overwrite",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "reuse-mode": {
+            "name": "reuse-mode",
+            "displayName": "Reuse Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "retry-attribute": {
+            "name": "retry-attribute",
+            "displayName": "Retry Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "32ed0d22-8ebe-3f2c-8b23-7c06cfbaf643",
+        "instanceIdentifier": "0fcbe6d9-01a2-1000-4d6b-ce179e066080",
+        "name": "Build weather record",
+        "comments": "",
+        "position": {
+          "x": 1900.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.AttributesToJSON",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "attributes-to-json-regex": null,
+          "Destination": "flowfile-content",
+          "Null Value": "false",
+          "Attributes List": "location_id,city,country,latitude,longitude,temperature_c,wind_speed_ms,precipitation_mm,weather_code,observed_at_text",
+          "Pretty Print": "false",
+          "Include Core Attributes": "false",
+          "JSON Handling Strategy": "ESCAPED"
+        },
+        "propertyDescriptors": {
+          "attributes-to-json-regex": {
+            "name": "attributes-to-json-regex",
+            "displayName": "Attributes Regular Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value": {
+            "name": "Null Value",
+            "displayName": "Null Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Attributes List": {
+            "name": "Attributes List",
+            "displayName": "Attributes List",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Pretty Print": {
+            "name": "Pretty Print",
+            "displayName": "Pretty Print",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Include Core Attributes": {
+            "name": "Include Core Attributes",
+            "displayName": "Include Core Attributes",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "JSON Handling Strategy": {
+            "name": "JSON Handling Strategy",
+            "displayName": "JSON Handling Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "bb7f8737-5654-37bc-81c3-b0c60bbdd0c8",
+        "instanceIdentifier": "0fcbb97d-01a2-1000-09ad-008742f671b5",
+        "name": "Fetch world cities CSV",
+        "comments": "",
+        "position": {
+          "x": 400.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.FetchFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Move Conflict Strategy": "Rename",
+          "Log level when file not found": "ERROR",
+          "Move Destination Directory": null,
+          "Log level when permission denied": "ERROR",
+          "File to Fetch": "/opt/nifi/reference-data/cities.csv",
+          "Completion Strategy": "None"
+        },
+        "propertyDescriptors": {
+          "Move Conflict Strategy": {
+            "name": "Move Conflict Strategy",
+            "displayName": "Move Conflict Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log level when file not found": {
+            "name": "Log level when file not found",
+            "displayName": "Log level when file not found",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Move Destination Directory": {
+            "name": "Move Destination Directory",
+            "displayName": "Move Destination Directory",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log level when permission denied": {
+            "name": "Log level when permission denied",
+            "displayName": "Log level when permission denied",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File to Fetch": {
+            "name": "File to Fetch",
+            "displayName": "File to Fetch",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Completion Strategy": {
+            "name": "Completion Strategy",
+            "displayName": "Completion Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "c1ec11e9-8f2a-3ab5-9221-0f47d990b044",
+        "instanceIdentifier": "1017bfc3-01a2-1000-e87b-408e21eac72f",
+        "name": "Archive openmeteo raw response to ADLS",
+        "comments": "",
+        "position": {
+          "x": 1200.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.azure.storage.PutAzureDataLakeStorage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-azure-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Base Temporary Path": "",
+          "Writing Strategy": "SIMPLE_WRITE",
+          "proxy-configuration-service": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Filesystem Name": "bronze",
+          "File Name": "${filename}",
+          "File Resource Service": null,
+          "ADLS Credentials": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+          "Directory Name": "${path}",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Base Temporary Path": {
+            "name": "Base Temporary Path",
+            "displayName": "Base Temporary Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Writing Strategy": {
+            "name": "Writing Strategy",
+            "displayName": "Writing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Filesystem Name": {
+            "name": "Filesystem Name",
+            "displayName": "Filesystem Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Name": {
+            "name": "File Name",
+            "displayName": "File Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ADLS Credentials": {
+            "name": "ADLS Credentials",
+            "displayName": "ADLS Credentials",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory Name": {
+            "name": "Directory Name",
+            "displayName": "Directory Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "e53dc9b0-898f-39fa-b608-0551dcd5b42d",
+        "instanceIdentifier": "0fcbd3f6-01a2-1000-7a1f-d19e0c511d20",
+        "name": "Fetch Open-Meteo current weather",
+        "comments": "",
+        "position": {
+          "x": 1300.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.InvokeHTTP",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Request Content-Encoding": "DISABLED",
+          "proxy-configuration-service": null,
+          "Request Multipart Form-Data Filename Enabled": "true",
+          "Request Chunked Transfer-Encoding Enabled": "false",
+          "Response Header Request Attributes Prefix": null,
+          "HTTP/2 Disabled": "False",
+          "Connection Timeout": "10 secs",
+          "Response Cookie Strategy": "DISABLED",
+          "Socket Read Timeout": "60 secs",
+          "Socket Idle Connections": "5",
+          "Request Body Enabled": "true",
+          "OAuth2 Access Token Refresh Strategy": "ON_TOKEN_EXPIRATION",
+          "HTTP URL": "#{openmeteo.base.url}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code&wind_speed_unit=ms&timezone=UTC",
+          "Request OAuth2 Access Token Provider": null,
+          "Socket Idle Timeout": "5 mins",
+          "Response Redirects Enabled": "True",
+          "Socket Write Timeout": "15 secs",
+          "Request Header Attributes Pattern": null,
+          "Response FlowFile Naming Strategy": "RANDOM",
+          "Response Cache Enabled": "false",
+          "Request Date Header Enabled": "True",
+          "Request Failure Penalization Enabled": "false",
+          "Response Body Attribute Size": "256",
+          "SSL Context Service": null,
+          "Response Generation Required": "false",
+          "Request User-Agent": null,
+          "Response Header Request Attributes Enabled": "false",
+          "HTTP Method": "GET",
+          "Request Username": null,
+          "Request Content-Type": "${mime.type}",
+          "Response Body Attribute Name": null,
+          "Request Digest Authentication Enabled": "false",
+          "Request Multipart Form-Data Name": null,
+          "Response Cache Size": "10MB",
+          "Response Body Ignored": "false"
+        },
+        "propertyDescriptors": {
+          "Request Content-Encoding": {
+            "name": "Request Content-Encoding",
+            "displayName": "Request Content-Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Filename Enabled": {
+            "name": "Request Multipart Form-Data Filename Enabled",
+            "displayName": "Request Multipart Form-Data Filename Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Chunked Transfer-Encoding Enabled": {
+            "name": "Request Chunked Transfer-Encoding Enabled",
+            "displayName": "Request Chunked Transfer-Encoding Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Prefix": {
+            "name": "Response Header Request Attributes Prefix",
+            "displayName": "Response Header Request Attributes Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP/2 Disabled": {
+            "name": "HTTP/2 Disabled",
+            "displayName": "HTTP/2 Disabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Connection Timeout": {
+            "name": "Connection Timeout",
+            "displayName": "Connection Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cookie Strategy": {
+            "name": "Response Cookie Strategy",
+            "displayName": "Response Cookie Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Password": {
+            "name": "Request Password",
+            "displayName": "Request Password",
+            "identifiesControllerService": false,
+            "sensitive": true,
+            "dynamic": false
+          },
+          "Socket Read Timeout": {
+            "name": "Socket Read Timeout",
+            "displayName": "Socket Read Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Connections": {
+            "name": "Socket Idle Connections",
+            "displayName": "Socket Idle Connections",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Body Enabled": {
+            "name": "Request Body Enabled",
+            "displayName": "Request Body Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "OAuth2 Access Token Refresh Strategy": {
+            "name": "OAuth2 Access Token Refresh Strategy",
+            "displayName": "OAuth2 Access Token Refresh Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP URL": {
+            "name": "HTTP URL",
+            "displayName": "HTTP URL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request OAuth2 Access Token Provider": {
+            "name": "Request OAuth2 Access Token Provider",
+            "displayName": "Request OAuth2 Access Token Provider",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Timeout": {
+            "name": "Socket Idle Timeout",
+            "displayName": "Socket Idle Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Redirects Enabled": {
+            "name": "Response Redirects Enabled",
+            "displayName": "Response Redirects Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Write Timeout": {
+            "name": "Socket Write Timeout",
+            "displayName": "Socket Write Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Header Attributes Pattern": {
+            "name": "Request Header Attributes Pattern",
+            "displayName": "Request Header Attributes Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response FlowFile Naming Strategy": {
+            "name": "Response FlowFile Naming Strategy",
+            "displayName": "Response FlowFile Naming Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Enabled": {
+            "name": "Response Cache Enabled",
+            "displayName": "Response Cache Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Date Header Enabled": {
+            "name": "Request Date Header Enabled",
+            "displayName": "Request Date Header Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Failure Penalization Enabled": {
+            "name": "Request Failure Penalization Enabled",
+            "displayName": "Request Failure Penalization Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Size": {
+            "name": "Response Body Attribute Size",
+            "displayName": "Response Body Attribute Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "SSL Context Service": {
+            "name": "SSL Context Service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Generation Required": {
+            "name": "Response Generation Required",
+            "displayName": "Response Generation Required",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request User-Agent": {
+            "name": "Request User-Agent",
+            "displayName": "Request User-Agent",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Enabled": {
+            "name": "Response Header Request Attributes Enabled",
+            "displayName": "Response Header Request Attributes Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP Method": {
+            "name": "HTTP Method",
+            "displayName": "HTTP Method",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Username": {
+            "name": "Request Username",
+            "displayName": "Request Username",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Content-Type": {
+            "name": "Request Content-Type",
+            "displayName": "Request Content-Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Name": {
+            "name": "Response Body Attribute Name",
+            "displayName": "Response Body Attribute Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Digest Authentication Enabled": {
+            "name": "Request Digest Authentication Enabled",
+            "displayName": "Request Digest Authentication Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Name": {
+            "name": "Request Multipart Form-Data Name",
+            "displayName": "Request Multipart Form-Data Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Size": {
+            "name": "Response Cache Size",
+            "displayName": "Response Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Ignored": {
+            "name": "Response Body Ignored",
+            "displayName": "Response Body Ignored",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "Original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [
+      {
+        "identifier": "c7fe6a01-248f-319f-b6dd-eacc6fc95264",
+        "instanceIdentifier": "105a09f2-01a2-1000-2d2c-f3293eadbe66",
+        "source": {
+          "id": "7a04dbb8-9986-34c4-9d7c-3dea9bcc1ec9",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Read openmeteo metric count",
+          "comments": "",
+          "instanceIdentifier": "105a093a-01a2-1000-b958-35b4eea35f5c"
+        },
+        "destination": {
+          "id": "12c633e4-06f4-30a5-b88f-dacbb67bedf5",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Serialize openmeteo pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a095b-01a2-1000-606b-e052b79f928f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "matched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "3d1bb34a-7fdd-39d0-8765-0db78541894a",
+        "instanceIdentifier": "1017c010-01a2-1000-0bb4-3a7c99b85563",
+        "name": "openmeteo archive error",
+        "source": {
+          "id": "c1ec11e9-8f2a-3ab5-9221-0f47d990b044",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Archive openmeteo raw response to ADLS",
+          "comments": "",
+          "instanceIdentifier": "1017bfc3-01a2-1000-e87b-408e21eac72f"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "91955cb8-0060-3d09-bc78-3003205306e1",
+        "instanceIdentifier": "105434d9-01a2-1000-ee25-80c935c57495",
+        "source": {
+          "id": "7f872a68-5485-36f6-bde2-fa71ee20ff4f",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Shape current weather record",
+          "comments": "",
+          "instanceIdentifier": "0fce05c5-01a2-1000-76e2-936b035eb553"
+        },
+        "destination": {
+          "id": "c8790ce3-783e-398b-af76-874b83a59e48",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Convert 13-Ingest-OpenMeteo records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "10543476-01a2-1000-f6e6-09fba8f1735b"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "weather"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "690707c4-1583-3477-9aca-daaa43d2134a",
+        "instanceIdentifier": "0fcd45d8-01a2-1000-f15f-a41524fb90f0",
+        "source": {
+          "id": "bb7f8737-5654-37bc-81c3-b0c60bbdd0c8",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch world cities CSV",
+          "comments": "",
+          "instanceIdentifier": "0fcbb97d-01a2-1000-09ad-008742f671b5"
+        },
+        "destination": {
+          "id": "6ef600d7-7543-3971-89e6-3b9492641274",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Split one city per FlowFile",
+          "comments": "",
+          "instanceIdentifier": "0fcbc24f-01a2-1000-1e54-da9eee93ee9f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "3c97c002-eff9-347a-9ca7-3b680e643c40",
+        "instanceIdentifier": "0fcd46cc-01a2-1000-d5f0-420732bb298d",
+        "source": {
+          "id": "a6111723-6785-3b77-86ed-2b9f52f843f9",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Upsert current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbef95-01a2-1000-8f4d-811744cad8dc"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "a2006202-7964-3d68-be46-5766ea6b7f4b",
+        "instanceIdentifier": "0fcd46e6-01a2-1000-241f-8cc1a582c00e",
+        "source": {
+          "id": "9ee1e0df-4e13-3ace-b7bf-1340f212c69d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Retry weather DB write",
+          "comments": "",
+          "instanceIdentifier": "0fcc0268-01a2-1000-744c-83efab3f97af"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded",
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "d3f6ac21-558c-36ab-8f07-21180ab876d8",
+        "instanceIdentifier": "105a0a0d-01a2-1000-c7b0-9fd2f7bce959",
+        "source": {
+          "id": "12c633e4-06f4-30a5-b88f-dacbb67bedf5",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Serialize openmeteo pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a095b-01a2-1000-606b-e052b79f928f"
+        },
+        "destination": {
+          "id": "e8db2f17-f415-3b57-8a0b-d25f9422aec1",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Store openmeteo pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a097e-01a2-1000-0e7d-ec04d4fb8c5d"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "e0c6bef7-f507-31b3-8f32-ec5f22b9a8f1",
+        "instanceIdentifier": "105a09be-01a2-1000-afda-c6e0afdfbf25",
+        "source": {
+          "id": "a6111723-6785-3b77-86ed-2b9f52f843f9",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Upsert current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbef95-01a2-1000-8f4d-811744cad8dc"
+        },
+        "destination": {
+          "id": "3a094754-255f-3f39-97b4-f872e1e91200",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Capture openmeteo batch metrics",
+          "comments": "",
+          "instanceIdentifier": "105a08fe-01a2-1000-9e8c-9e60c3b77921"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "73389778-223c-32f6-a423-8066a1c3b1a6",
+        "instanceIdentifier": "105434f3-01a2-1000-737a-7870b5e72ee1",
+        "source": {
+          "id": "c8790ce3-783e-398b-af76-874b83a59e48",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Convert 13-Ingest-OpenMeteo records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "10543476-01a2-1000-f6e6-09fba8f1735b"
+        },
+        "destination": {
+          "id": "38fdbd55-5ba5-3535-a15e-2f25df1030f1",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Write 13-Ingest-OpenMeteo silver Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "105434a8-01a2-1000-d12e-64ad871e31e6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "3444aada-0d05-38f1-99f3-6b2410ba8799",
+        "instanceIdentifier": "0fcd4659-01a2-1000-79be-a7090d82b086",
+        "source": {
+          "id": "e53dc9b0-898f-39fa-b608-0551dcd5b42d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch Open-Meteo current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbd3f6-01a2-1000-7a1f-d19e0c511d20"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "No Retry",
+          "Failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "98f41578-488a-36e9-a810-71b0cad0e5ed",
+        "instanceIdentifier": "0fcd4675-01a2-1000-841b-4175a943372a",
+        "source": {
+          "id": "e9b9a53f-79f6-3ebd-9b4c-ccabeeb0d3dc",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Retry Open-Meteo request",
+          "comments": "",
+          "instanceIdentifier": "0fcbf8cf-01a2-1000-bd25-c6b1bfc621cc"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded",
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "e0c705bd-1a81-38f3-bb55-22e645d8b6aa",
+        "instanceIdentifier": "0fcd4669-01a2-1000-be29-85d7f61f1ffe",
+        "source": {
+          "id": "e9b9a53f-79f6-3ebd-9b4c-ccabeeb0d3dc",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Retry Open-Meteo request",
+          "comments": "",
+          "instanceIdentifier": "0fcbf8cf-01a2-1000-bd25-c6b1bfc621cc"
+        },
+        "destination": {
+          "id": "e53dc9b0-898f-39fa-b608-0551dcd5b42d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch Open-Meteo current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbd3f6-01a2-1000-7a1f-d19e0c511d20"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "d6f9d497-f43d-3289-bd4f-28c4075ead2d",
+        "instanceIdentifier": "105a0a2a-01a2-1000-3994-a39f9d1365fa",
+        "source": {
+          "id": "e8db2f17-f415-3b57-8a0b-d25f9422aec1",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Store openmeteo pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a097e-01a2-1000-0e7d-ec04d4fb8c5d"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "3081010a-5b79-3be0-9eff-04d55a7f28ca",
+        "instanceIdentifier": "1017bfef-01a2-1000-56e9-93f6f05f9fbd",
+        "name": "openmeteo archive metadata",
+        "source": {
+          "id": "6fc3352c-6d26-36ad-a98a-fd794d8d692e",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Prepare openmeteo bronze path",
+          "comments": "",
+          "instanceIdentifier": "1017bf89-01a2-1000-e0d5-b4376bcde0b1"
+        },
+        "destination": {
+          "id": "a1e1bfce-c60a-3bc6-b030-a6c656f24f6c",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Gzip openmeteo raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bfa5-01a2-1000-fb1a-5aee20135fc2"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "26484757-f773-3ced-a051-1ab4eb70d8d5",
+        "instanceIdentifier": "1054350c-01a2-1000-aae2-4a0f4bbf57bc",
+        "source": {
+          "id": "c8790ce3-783e-398b-af76-874b83a59e48",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Convert 13-Ingest-OpenMeteo records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "10543476-01a2-1000-f6e6-09fba8f1735b"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "7529e5de-7a8f-3d42-b3de-e01c25c8e9b8",
+        "instanceIdentifier": "0fcd4699-01a2-1000-bd85-24cd04127c4a",
+        "source": {
+          "id": "8b60d798-a701-30fb-8882-131ba2cc69c5",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Extract current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbddd1-01a2-1000-2706-d12a200a103a"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "4361a248-f5df-3403-b336-ac63c907707c",
+        "instanceIdentifier": "0fcd4602-01a2-1000-3c7b-c43256590974",
+        "source": {
+          "id": "6ef600d7-7543-3971-89e6-3b9492641274",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Split one city per FlowFile",
+          "comments": "",
+          "instanceIdentifier": "0fcbc24f-01a2-1000-1e54-da9eee93ee9f"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "406b23e1-c2c1-3418-9f77-43168d127225",
+        "instanceIdentifier": "0fce9566-01a2-1000-8c84-49580271293e",
+        "source": {
+          "id": "7f872a68-5485-36f6-bde2-fa71ee20ff4f",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Shape current weather record",
+          "comments": "",
+          "instanceIdentifier": "0fce05c5-01a2-1000-76e2-936b035eb553"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "5f6610d6-9580-3936-ab8f-76b8b1689743",
+        "instanceIdentifier": "0fcd46b1-01a2-1000-016c-2bf9a73cf925",
+        "source": {
+          "id": "32ed0d22-8ebe-3f2c-8b23-7c06cfbaf643",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Build weather record",
+          "comments": "",
+          "instanceIdentifier": "0fcbe6d9-01a2-1000-4d6b-ce179e066080"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "f091d01b-09c2-3d55-b85f-2fafa4e55244",
+        "instanceIdentifier": "0fcd46da-01a2-1000-511b-25bdc1cabd74",
+        "source": {
+          "id": "9ee1e0df-4e13-3ace-b7bf-1340f212c69d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Retry weather DB write",
+          "comments": "",
+          "instanceIdentifier": "0fcc0268-01a2-1000-744c-83efab3f97af"
+        },
+        "destination": {
+          "id": "a6111723-6785-3b77-86ed-2b9f52f843f9",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Upsert current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbef95-01a2-1000-8f4d-811744cad8dc"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "c8e1dd2e-0374-3eb6-8da5-da1197683be9",
+        "instanceIdentifier": "0fcd4630-01a2-1000-84c9-981a5ad242d4",
+        "source": {
+          "id": "e53dc9b0-898f-39fa-b608-0551dcd5b42d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch Open-Meteo current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbd3f6-01a2-1000-7a1f-d19e0c511d20"
+        },
+        "destination": {
+          "id": "8b60d798-a701-30fb-8882-131ba2cc69c5",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Extract current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbddd1-01a2-1000-2706-d12a200a103a"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Response"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "ca364c5b-2e40-31ec-b1cf-4008fdd679f9",
+        "instanceIdentifier": "0fce9501-01a2-1000-e019-6a81cf253e5c",
+        "source": {
+          "id": "32ed0d22-8ebe-3f2c-8b23-7c06cfbaf643",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Build weather record",
+          "comments": "",
+          "instanceIdentifier": "0fcbe6d9-01a2-1000-4d6b-ce179e066080"
+        },
+        "destination": {
+          "id": "7f872a68-5485-36f6-bde2-fa71ee20ff4f",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Shape current weather record",
+          "comments": "",
+          "instanceIdentifier": "0fce05c5-01a2-1000-76e2-936b035eb553"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "6e2398bb-5b41-3524-90dc-8c04539d68e4",
+        "instanceIdentifier": "105a09da-01a2-1000-69bb-5746dfb4fcbc",
+        "source": {
+          "id": "3cb2c51e-ebcd-3637-a945-fb345ecd8fa0",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Count openmeteo source records",
+          "comments": "",
+          "instanceIdentifier": "105a091e-01a2-1000-b5ab-9b47529894e9"
+        },
+        "destination": {
+          "id": "7a04dbb8-9986-34c4-9d7c-3dea9bcc1ec9",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Read openmeteo metric count",
+          "comments": "",
+          "instanceIdentifier": "105a093a-01a2-1000-b958-35b4eea35f5c"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "metrics"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "4f7757a4-ca74-3a3e-8ac0-bd01b938f51b",
+        "instanceIdentifier": "10543527-01a2-1000-4f50-0c836479408a",
+        "source": {
+          "id": "38fdbd55-5ba5-3535-a15e-2f25df1030f1",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Write 13-Ingest-OpenMeteo silver Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "105434a8-01a2-1000-d12e-64ad871e31e6"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "55170773-2f9b-3e95-9720-5036f20ed84a",
+        "instanceIdentifier": "0fcd464a-01a2-1000-bc54-d185c0d68890",
+        "source": {
+          "id": "e53dc9b0-898f-39fa-b608-0551dcd5b42d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch Open-Meteo current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbd3f6-01a2-1000-7a1f-d19e0c511d20"
+        },
+        "destination": {
+          "id": "e9b9a53f-79f6-3ebd-9b4c-ccabeeb0d3dc",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Retry Open-Meteo request",
+          "comments": "",
+          "instanceIdentifier": "0fcbf8cf-01a2-1000-bd25-c6b1bfc621cc"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "e54562df-5b71-3d29-8c71-688a1517a396",
+        "instanceIdentifier": "0fcd46bf-01a2-1000-a1ac-ccfe340aa2bc",
+        "source": {
+          "id": "a6111723-6785-3b77-86ed-2b9f52f843f9",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Upsert current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbef95-01a2-1000-8f4d-811744cad8dc"
+        },
+        "destination": {
+          "id": "9ee1e0df-4e13-3ace-b7bf-1340f212c69d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Retry weather DB write",
+          "comments": "",
+          "instanceIdentifier": "0fcc0268-01a2-1000-744c-83efab3f97af"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "ef05a19d-6fe7-3191-bdcc-513442c05cfe",
+        "instanceIdentifier": "0fcd45e5-01a2-1000-d55a-1a3877931c1c",
+        "source": {
+          "id": "bb7f8737-5654-37bc-81c3-b0c60bbdd0c8",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch world cities CSV",
+          "comments": "",
+          "instanceIdentifier": "0fcbb97d-01a2-1000-09ad-008742f671b5"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "permission.denied",
+          "not.found"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "47e50db1-0598-3c12-b7ac-a8c2dd1e697a",
+        "instanceIdentifier": "0fcd4611-01a2-1000-9fcb-e4219869d940",
+        "source": {
+          "id": "41da67e8-8cfb-3c92-8e7e-dfa4822077c3",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Extract city attributes",
+          "comments": "",
+          "instanceIdentifier": "0fcbcb22-01a2-1000-597c-f68e2c5f7408"
+        },
+        "destination": {
+          "id": "e53dc9b0-898f-39fa-b608-0551dcd5b42d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch Open-Meteo current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbd3f6-01a2-1000-7a1f-d19e0c511d20"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "matched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "713c1597-a601-3426-98bc-6e4c4c388409",
+        "instanceIdentifier": "1017bffa-01a2-1000-7eba-4c810aa07089",
+        "name": "openmeteo gzip archive",
+        "source": {
+          "id": "a1e1bfce-c60a-3bc6-b030-a6c656f24f6c",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Gzip openmeteo raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bfa5-01a2-1000-fb1a-5aee20135fc2"
+        },
+        "destination": {
+          "id": "c1ec11e9-8f2a-3ab5-9221-0f47d990b044",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Archive openmeteo raw response to ADLS",
+          "comments": "",
+          "instanceIdentifier": "1017bfc3-01a2-1000-e87b-408e21eac72f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "4aa4bed6-2085-3475-aab3-48f5437b37d0",
+        "instanceIdentifier": "0fcd45f3-01a2-1000-8676-a55ecffad65e",
+        "source": {
+          "id": "6ef600d7-7543-3971-89e6-3b9492641274",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Split one city per FlowFile",
+          "comments": "",
+          "instanceIdentifier": "0fcbc24f-01a2-1000-1e54-da9eee93ee9f"
+        },
+        "destination": {
+          "id": "41da67e8-8cfb-3c92-8e7e-dfa4822077c3",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Extract city attributes",
+          "comments": "",
+          "instanceIdentifier": "0fcbcb22-01a2-1000-597c-f68e2c5f7408"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "splits"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "3b30c95e-f46f-3a40-8717-e324aa401f31",
+        "instanceIdentifier": "0fcd4685-01a2-1000-6611-2f58b9541612",
+        "source": {
+          "id": "8b60d798-a701-30fb-8882-131ba2cc69c5",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Extract current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbddd1-01a2-1000-2706-d12a200a103a"
+        },
+        "destination": {
+          "id": "32ed0d22-8ebe-3f2c-8b23-7c06cfbaf643",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Build weather record",
+          "comments": "",
+          "instanceIdentifier": "0fcbe6d9-01a2-1000-4d6b-ce179e066080"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "matched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "305cf03d-7efc-3337-a03b-a16008bde540",
+        "instanceIdentifier": "105a09cc-01a2-1000-7d02-0ddf138a756c",
+        "source": {
+          "id": "3a094754-255f-3f39-97b4-f872e1e91200",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Capture openmeteo batch metrics",
+          "comments": "",
+          "instanceIdentifier": "105a08fe-01a2-1000-9e8c-9e60c3b77921"
+        },
+        "destination": {
+          "id": "3cb2c51e-ebcd-3637-a945-fb345ecd8fa0",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Count openmeteo source records",
+          "comments": "",
+          "instanceIdentifier": "105a091e-01a2-1000-b5ab-9b47529894e9"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "5445f165-4789-3e36-b8cf-d949fbd98cd3",
+        "instanceIdentifier": "105a0a1b-01a2-1000-ec2c-4afcb60b3725",
+        "source": {
+          "id": "12c633e4-06f4-30a5-b88f-dacbb67bedf5",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Serialize openmeteo pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a095b-01a2-1000-606b-e052b79f928f"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "e4a5bb5d-3da9-3e60-9bee-6943148d1696",
+        "instanceIdentifier": "105a09e6-01a2-1000-2956-cef876fde587",
+        "source": {
+          "id": "3cb2c51e-ebcd-3637-a945-fb345ecd8fa0",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Count openmeteo source records",
+          "comments": "",
+          "instanceIdentifier": "105a091e-01a2-1000-b5ab-9b47529894e9"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "f542ddd9-feb5-383b-a97a-eadc5173ef47",
+        "instanceIdentifier": "0fcd461f-01a2-1000-982e-ec150dd150b0",
+        "source": {
+          "id": "41da67e8-8cfb-3c92-8e7e-dfa4822077c3",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Extract city attributes",
+          "comments": "",
+          "instanceIdentifier": "0fcbcb22-01a2-1000-597c-f68e2c5f7408"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "29f89b5c-a0fb-3c52-9723-f16a67e6a655",
+        "instanceIdentifier": "0fce953b-01a2-1000-2332-4b06e44ed44a",
+        "source": {
+          "id": "7f872a68-5485-36f6-bde2-fa71ee20ff4f",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Shape current weather record",
+          "comments": "",
+          "instanceIdentifier": "0fce05c5-01a2-1000-76e2-936b035eb553"
+        },
+        "destination": {
+          "id": "a6111723-6785-3b77-86ed-2b9f52f843f9",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Upsert current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbef95-01a2-1000-8f4d-811744cad8dc"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "weather"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "03ed07ed-5bcd-3a64-b89a-50285079776b",
+        "instanceIdentifier": "1017c005-01a2-1000-61f5-5a88513ef6b5",
+        "name": "openmeteo archive error",
+        "source": {
+          "id": "a1e1bfce-c60a-3bc6-b030-a6c656f24f6c",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Gzip openmeteo raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bfa5-01a2-1000-fb1a-5aee20135fc2"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "33679a9e-b441-3103-8dc9-1e27d65afc12",
+        "instanceIdentifier": "0fcd45c5-01a2-1000-dfba-4c70589ae7f0",
+        "source": {
+          "id": "c0ea79c7-0982-3854-a9f7-244ed8c2f500",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Generate 10-minute weather tick",
+          "comments": "",
+          "instanceIdentifier": "0fcbb0c8-01a2-1000-57b4-2c55c3184537"
+        },
+        "destination": {
+          "id": "bb7f8737-5654-37bc-81c3-b0c60bbdd0c8",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch world cities CSV",
+          "comments": "",
+          "instanceIdentifier": "0fcbb97d-01a2-1000-09ad-008742f671b5"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "627fb126-38a4-392b-9025-73bdf2cca8b5",
+        "instanceIdentifier": "105a09fe-01a2-1000-125e-0523cea46d41",
+        "source": {
+          "id": "7a04dbb8-9986-34c4-9d7c-3dea9bcc1ec9",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Read openmeteo metric count",
+          "comments": "",
+          "instanceIdentifier": "105a093a-01a2-1000-b958-35b4eea35f5c"
+        },
+        "destination": {
+          "id": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+          "type": "FUNNEL",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      },
+      {
+        "identifier": "eacb654d-63a8-3ff2-bc1a-9e00f7afaeed",
+        "instanceIdentifier": "1017bfe4-01a2-1000-8090-6e65a3d96cde",
+        "name": "openmeteo raw response fork",
+        "source": {
+          "id": "e53dc9b0-898f-39fa-b608-0551dcd5b42d",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Fetch Open-Meteo current weather",
+          "comments": "",
+          "instanceIdentifier": "0fcbd3f6-01a2-1000-7a1f-d19e0c511d20"
+        },
+        "destination": {
+          "id": "6fc3352c-6d26-36ad-a98a-fd794d8d692e",
+          "type": "PROCESSOR",
+          "groupId": "ff13ca68-7dde-3f89-b533-331948e206d5",
+          "name": "Prepare openmeteo bronze path",
+          "comments": "",
+          "instanceIdentifier": "1017bf89-01a2-1000-e0d5-b4376bcde0b1"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Response"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      }
+    ],
+    "labels": [],
+    "funnels": [
+      {
+        "identifier": "41cf547a-f7b5-3302-bc86-7cc79c149ca5",
+        "instanceIdentifier": "0fcc0b61-01a2-1000-dc0f-27d5d8e981a7",
+        "position": {
+          "x": 1800.0,
+          "y": 600.0
+        },
+        "componentType": "FUNNEL",
+        "groupIdentifier": "ff13ca68-7dde-3f89-b533-331948e206d5"
+      }
+    ],
+    "controllerServices": [],
+    "parameterContextName": "events-params",
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "INHERITED",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP"
+  },
+  "externalControllerServices": {
+    "2e6a6dab-d16f-3060-8301-0aef2e32a1d8": {
+      "identifier": "2e6a6dab-d16f-3060-8301-0aef2e32a1d8",
+      "name": "Events Parquet writer"
+    },
+    "ca198f92-322f-398c-8260-a51e6a441c3b": {
+      "identifier": "ca198f92-322f-398c-8260-a51e6a441c3b",
+      "name": "Events database dialect"
+    },
+    "2b38dac5-adb3-36dc-91ab-96eacfc29a8d": {
+      "identifier": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+      "name": "Events PostgreSQL pool"
+    },
+    "7d866e70-9344-3a9a-8cab-b536fb25e0e5": {
+      "identifier": "7d866e70-9344-3a9a-8cab-b536fb25e0e5",
+      "name": "Events CSV reader"
+    },
+    "7fb11a70-2ad1-3f60-a188-fa1923802209": {
+      "identifier": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+      "name": "Events JSON reader"
+    },
+    "9877c7ac-3784-3c91-95f8-c33f37fa8016": {
+      "identifier": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+      "name": "Events ADLS Gen2 credentials"
+    },
+    "e3188737-953a-3bf4-8e9c-e5aaf33e545e": {
+      "identifier": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+      "name": "Events JSON writer"
+    }
+  },
+  "parameterContexts": {
+    "events-params": {
+      "name": "events-params",
+      "parameters": [
+        {
+          "name": "pg.password",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.account.name",
+          "sensitive": true,
+          "provided": false,
+          "value": "nifistorage1"
+        },
+        {
+          "name": "firms.map.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "usgs.feed",
+          "sensitive": false,
+          "provided": false,
+          "value": "all_hour.geojson"
+        },
+        {
+          "name": "opensky.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://opensky-network.org/api"
+        },
+        {
+          "name": "alert.function.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "firms.area",
+          "sensitive": false,
+          "provided": false,
+          "value": "world"
+        },
+        {
+          "name": "firms.source",
+          "sensitive": false,
+          "provided": false,
+          "value": "VIIRS_SNPP_NRT"
+        },
+        {
+          "name": "openmeteo.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://api.open-meteo.com/v1/forecast"
+        },
+        {
+          "name": "quake.alert.min.mag",
+          "sensitive": false,
+          "provided": false,
+          "value": "5.5"
+        },
+        {
+          "name": "opensky.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "pg.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "jdbc:postgresql://postgres:5432/events"
+        },
+        {
+          "name": "opensky.token.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
+        },
+        {
+          "name": "usgs.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary"
+        },
+        {
+          "name": "adls.tenant.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "opensky.client.id",
+          "sensitive": false,
+          "provided": false,
+          "value": "amine_777-api-client"
+        },
+        {
+          "name": "pg.user",
+          "sensitive": false,
+          "provided": false,
+          "value": "nifi_writer"
+        },
+        {
+          "name": "archive.enabled",
+          "sensitive": false,
+          "provided": false,
+          "value": "true"
+        },
+        {
+          "name": "firms.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "http://mock-api:9000/firms-live"
+        },
+        {
+          "name": "alert.function.url",
+          "sensitive": false,
+          "provided": false,
+          "value": ""
+        }
+      ],
+      "inheritedParameterContexts": [],
+      "componentType": "PARAMETER_CONTEXT"
+    }
+  },
+  "flowEncodingVersion": "1.0",
+  "parameterProviders": {},
+  "latest": false
+}

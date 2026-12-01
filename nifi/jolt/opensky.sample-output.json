@@ -1,0 +1,18 @@
+[
+  {
+    "icao24": "abc123",
+    "callsign": "BAW123 ",
+    "origin_country": "United Kingdom",
+    "time_position": 1700000000,
+    "last_contact_epoch": 1700000001,
+    "longitude": -1.25,
+    "latitude": 51.47,
+    "baro_altitude": 10668.0,
+    "on_ground": false,
+    "velocity": 245.0,
+    "true_track": 95.0,
+    "vertical_rate": 0.0,
+    "geo_altitude": 11000.0,
+    "squawk": "1000"
+  }
+]

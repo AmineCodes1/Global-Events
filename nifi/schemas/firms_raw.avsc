@@ -1,0 +1,21 @@
+{
+  "type": "record",
+  "name": "FirmsDetectionRaw",
+  "namespace": "events",
+  "fields": [
+    {"name":"latitude","type":["null","double"],"default":null},
+    {"name":"longitude","type":["null","double"],"default":null},
+    {"name":"bright_ti4","type":["null","double"],"default":null},
+    {"name":"scan","type":["null","double"],"default":null},
+    {"name":"track","type":["null","double"],"default":null},
+    {"name":"acq_date","type":["null","string"],"default":null},
+    {"name":"acq_time","type":["null","string"],"default":null},
+    {"name":"satellite","type":["null","string"],"default":null},
+    {"name":"instrument","type":["null","string"],"default":null},
+    {"name":"confidence","type":["null","string"],"default":null},
+    {"name":"version","type":["null","string"],"default":null},
+    {"name":"bright_ti5","type":["null","double"],"default":null},
+    {"name":"frp","type":["null","double"],"default":null},
+    {"name":"daynight","type":["null","string"],"default":null}
+  ]
+}

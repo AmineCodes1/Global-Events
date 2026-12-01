@@ -1,0 +1,395 @@
+{
+  "flowContents": {
+    "identifier": "d706da76-80b0-37e4-a1ac-7ebcc17b2b67",
+    "instanceIdentifier": "0fb3917c-01a2-1000-d4b9-e3e3a97d169e",
+    "name": "90-Demo-Tools",
+    "comments": "",
+    "position": {
+      "x": 1500.0,
+      "y": 450.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "55376f8f-de03-3e9b-8aa1-e836ff7f5613",
+        "instanceIdentifier": "105bc701-01a2-1000-2794-6bb309f56f14",
+        "name": "Listen for demo quakes",
+        "comments": "",
+        "position": {
+          "x": 250.0,
+          "y": 350.0
+        },
+        "type": "org.apache.nifi.processors.standard.ListenHTTP",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "authorized-issuer-dn-pattern": ".*",
+          "multipart-request-max-size": "1 MB",
+          "record-writer": null,
+          "Request Header Maximum Size": "8 KB",
+          "HTTP Protocols": "HTTP_1_1",
+          "HTTP Headers to receive as Attributes (Regex)": null,
+          "health-check-port": null,
+          "Authorized DN Pattern": ".*",
+          "max-thread-pool-size": "200",
+          "Base Path": "demo",
+          "multipart-read-buffer-size": "512 KB",
+          "SSL Context Service": null,
+          "Max Unconfirmed Flowfile Time": "60 secs",
+          "client-authentication": "AUTO",
+          "Return Code": "200",
+          "record-reader": null,
+          "Listening Port": "8081"
+        },
+        "propertyDescriptors": {
+          "authorized-issuer-dn-pattern": {
+            "name": "authorized-issuer-dn-pattern",
+            "displayName": "Authorized Issuer DN Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "multipart-request-max-size": {
+            "name": "multipart-request-max-size",
+            "displayName": "Multipart Request Max Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Header Maximum Size": {
+            "name": "Request Header Maximum Size",
+            "displayName": "Request Header Maximum Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP Protocols": {
+            "name": "HTTP Protocols",
+            "displayName": "HTTP Protocols",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP Headers to receive as Attributes (Regex)": {
+            "name": "HTTP Headers to receive as Attributes (Regex)",
+            "displayName": "HTTP Headers to receive as Attributes (Regex)",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "health-check-port": {
+            "name": "health-check-port",
+            "displayName": "Listening Port for Health Check Requests",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Authorized DN Pattern": {
+            "name": "Authorized DN Pattern",
+            "displayName": "Authorized Subject DN Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "max-thread-pool-size": {
+            "name": "max-thread-pool-size",
+            "displayName": "Maximum Thread Pool Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Base Path": {
+            "name": "Base Path",
+            "displayName": "Base Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "multipart-read-buffer-size": {
+            "name": "multipart-read-buffer-size",
+            "displayName": "Multipart Read Buffer Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "SSL Context Service": {
+            "name": "SSL Context Service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max Unconfirmed Flowfile Time": {
+            "name": "Max Unconfirmed Flowfile Time",
+            "displayName": "Max Unconfirmed Flowfile Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "client-authentication": {
+            "name": "client-authentication",
+            "displayName": "Client Authentication",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Return Code": {
+            "name": "Return Code",
+            "displayName": "Return Code",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Listening Port": {
+            "name": "Listening Port",
+            "displayName": "Listening Port",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d706da76-80b0-37e4-a1ac-7ebcc17b2b67"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [
+      {
+        "identifier": "56dbd7ed-6ed8-3def-9b26-c0c15d4d8eeb",
+        "instanceIdentifier": "105eb07a-01a2-1000-87c6-aabcceb47a2b",
+        "name": "Demo quake output",
+        "position": {
+          "x": 650.0,
+          "y": 350.0
+        },
+        "type": "OUTPUT_PORT",
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "allowRemoteAccess": false,
+        "portFunction": "STANDARD",
+        "componentType": "OUTPUT_PORT",
+        "groupIdentifier": "d706da76-80b0-37e4-a1ac-7ebcc17b2b67"
+      }
+    ],
+    "connections": [
+      {
+        "identifier": "dc906ee1-3b85-391f-b9bc-3e937aaba4b6",
+        "instanceIdentifier": "105ec1ed-01a2-1000-a159-746e26affa9b",
+        "source": {
+          "id": "55376f8f-de03-3e9b-8aa1-e836ff7f5613",
+          "type": "PROCESSOR",
+          "groupId": "d706da76-80b0-37e4-a1ac-7ebcc17b2b67",
+          "name": "Listen for demo quakes",
+          "comments": "",
+          "instanceIdentifier": "105bc701-01a2-1000-2794-6bb309f56f14"
+        },
+        "destination": {
+          "id": "56dbd7ed-6ed8-3def-9b26-c0c15d4d8eeb",
+          "type": "OUTPUT_PORT",
+          "groupId": "d706da76-80b0-37e4-a1ac-7ebcc17b2b67",
+          "name": "Demo quake output",
+          "instanceIdentifier": "105eb07a-01a2-1000-87c6-aabcceb47a2b"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d706da76-80b0-37e4-a1ac-7ebcc17b2b67"
+      }
+    ],
+    "labels": [],
+    "funnels": [],
+    "controllerServices": [],
+    "parameterContextName": "events-params",
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "INHERITED",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP"
+  },
+  "externalControllerServices": {},
+  "parameterContexts": {
+    "events-params": {
+      "name": "events-params",
+      "parameters": [
+        {
+          "name": "pg.password",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.account.name",
+          "sensitive": true,
+          "provided": false,
+          "value": "nifistorage1"
+        },
+        {
+          "name": "firms.map.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "usgs.feed",
+          "sensitive": false,
+          "provided": false,
+          "value": "all_hour.geojson"
+        },
+        {
+          "name": "opensky.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://opensky-network.org/api"
+        },
+        {
+          "name": "alert.function.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "firms.area",
+          "sensitive": false,
+          "provided": false,
+          "value": "world"
+        },
+        {
+          "name": "firms.source",
+          "sensitive": false,
+          "provided": false,
+          "value": "VIIRS_SNPP_NRT"
+        },
+        {
+          "name": "openmeteo.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://api.open-meteo.com/v1/forecast"
+        },
+        {
+          "name": "quake.alert.min.mag",
+          "sensitive": false,
+          "provided": false,
+          "value": "5.5"
+        },
+        {
+          "name": "opensky.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "pg.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "jdbc:postgresql://postgres:5432/events"
+        },
+        {
+          "name": "opensky.token.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
+        },
+        {
+          "name": "usgs.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary"
+        },
+        {
+          "name": "adls.tenant.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "opensky.client.id",
+          "sensitive": false,
+          "provided": false,
+          "value": "amine_777-api-client"
+        },
+        {
+          "name": "pg.user",
+          "sensitive": false,
+          "provided": false,
+          "value": "nifi_writer"
+        },
+        {
+          "name": "archive.enabled",
+          "sensitive": false,
+          "provided": false,
+          "value": "true"
+        },
+        {
+          "name": "firms.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "http://mock-api:9000/firms-live"
+        },
+        {
+          "name": "alert.function.url",
+          "sensitive": false,
+          "provided": false,
+          "value": ""
+        }
+      ],
+      "inheritedParameterContexts": [],
+      "componentType": "PARAMETER_CONTEXT"
+    }
+  },
+  "flowEncodingVersion": "1.0",
+  "parameterProviders": {},
+  "latest": false
+}

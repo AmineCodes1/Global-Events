@@ -1,0 +1,3829 @@
+{
+  "flowContents": {
+    "identifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+    "instanceIdentifier": "0fb347c4-01a2-1000-6858-f8484d457dfa",
+    "name": "12-Ingest-FIRMS",
+    "comments": "",
+    "position": {
+      "x": 1500.0,
+      "y": 0.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "a8d25690-f6e6-31c9-9d00-195213295746",
+        "instanceIdentifier": "0fd4f08c-01a2-1000-9e47-ff6ed72a1e97",
+        "name": "Generate hourly FIRMS tick",
+        "comments": "",
+        "position": {
+          "x": 100.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.GenerateFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "character-set": "UTF-8",
+          "File Size": "0B",
+          "mime-type": null,
+          "generate-ff-custom-text": null,
+          "Batch Size": "1",
+          "Unique FlowFiles": "false",
+          "schedulingPeriod": "60 min",
+          "Data Format": "Text"
+        },
+        "propertyDescriptors": {
+          "character-set": {
+            "name": "character-set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Size": {
+            "name": "File Size",
+            "displayName": "File Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "mime-type": {
+            "name": "mime-type",
+            "displayName": "Mime Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "generate-ff-custom-text": {
+            "name": "generate-ff-custom-text",
+            "displayName": "Custom Text",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Batch Size": {
+            "name": "Batch Size",
+            "displayName": "Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Unique FlowFiles": {
+            "name": "Unique FlowFiles",
+            "displayName": "Unique FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schedulingPeriod": {
+            "name": "schedulingPeriod",
+            "displayName": "schedulingPeriod",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Data Format": {
+            "name": "Data Format",
+            "displayName": "Data Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "60 min",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "5159da47-4073-3b28-bb62-976948dffdfb",
+        "instanceIdentifier": "0fd51dec-01a2-1000-1f1b-e2c8df98ca2d",
+        "name": "Retry FIRMS request",
+        "comments": "",
+        "position": {
+          "x": 400.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "penalize-retries": "true",
+          "maximum-retries": "3",
+          "Fail on Non-numerical Overwrite": "false",
+          "reuse-mode": "fail",
+          "retry-attribute": "flowfile.retries"
+        },
+        "propertyDescriptors": {
+          "penalize-retries": {
+            "name": "penalize-retries",
+            "displayName": "Penalize Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "maximum-retries": {
+            "name": "maximum-retries",
+            "displayName": "Maximum Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Fail on Non-numerical Overwrite": {
+            "name": "Fail on Non-numerical Overwrite",
+            "displayName": "Fail on Non-numerical Overwrite",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "reuse-mode": {
+            "name": "reuse-mode",
+            "displayName": "Reuse Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "retry-attribute": {
+            "name": "retry-attribute",
+            "displayName": "Retry Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "9987e2e9-63db-3d88-903f-a618ecbf9f0a",
+        "instanceIdentifier": "105a0afe-01a2-1000-3531-330552570dca",
+        "name": "Serialize firms pipeline metric",
+        "comments": "",
+        "position": {
+          "x": 1600.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.AttributesToJSON",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "attributes-to-json-regex": null,
+          "Destination": "flowfile-content",
+          "Null Value": "false",
+          "Attributes List": "source,status,records,bytes",
+          "Pretty Print": "false",
+          "Include Core Attributes": "false",
+          "JSON Handling Strategy": "ESCAPED"
+        },
+        "propertyDescriptors": {
+          "attributes-to-json-regex": {
+            "name": "attributes-to-json-regex",
+            "displayName": "Attributes Regular Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value": {
+            "name": "Null Value",
+            "displayName": "Null Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Attributes List": {
+            "name": "Attributes List",
+            "displayName": "Attributes List",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Pretty Print": {
+            "name": "Pretty Print",
+            "displayName": "Pretty Print",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Include Core Attributes": {
+            "name": "Include Core Attributes",
+            "displayName": "Include Core Attributes",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "JSON Handling Strategy": {
+            "name": "JSON Handling Strategy",
+            "displayName": "JSON Handling Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "7c692576-fee2-311a-b5b3-2cc3c282f64c",
+        "instanceIdentifier": "0fd5022b-01a2-1000-ec1a-c4e4433b7008",
+        "name": "Parse FIRMS CSV to JSON",
+        "comments": "",
+        "position": {
+          "x": 700.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.ConvertRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Include Zero Record FlowFiles": "false",
+          "Record Writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "Record Reader": "7d866e70-9344-3a9a-8cab-b536fb25e0e5"
+        },
+        "propertyDescriptors": {
+          "Include Zero Record FlowFiles": {
+            "name": "Include Zero Record FlowFiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Reader": {
+            "name": "Record Reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "f43948c5-48f4-3753-8448-83d988d456a7",
+        "instanceIdentifier": "105b207e-01a2-1000-ea03-acc4e67f67d3",
+        "name": "Convert 12-Ingest-FIRMS gold aggregate to Parquet",
+        "comments": "",
+        "position": {
+          "x": 1450.0,
+          "y": 900.0
+        },
+        "type": "org.apache.nifi.processors.standard.ConvertRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Include Zero Record FlowFiles": "false",
+          "Record Writer": "2e6a6dab-d16f-3060-8301-0aef2e32a1d8",
+          "Record Reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "Include Zero Record FlowFiles": {
+            "name": "Include Zero Record FlowFiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Reader": {
+            "name": "Record Reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "0113fd0c-00b3-3fdc-856f-f84fcabb0680",
+        "instanceIdentifier": "105a0b1c-01a2-1000-45c0-56460fbdd6d1",
+        "name": "Store firms pipeline metric",
+        "comments": "",
+        "position": {
+          "x": 1800.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.PutDatabaseRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "put-db-record-allow-multiple-statements": "false",
+          "put-db-record-schema-name": null,
+          "put-db-record-field-containing-sql": null,
+          "put-db-record-unmatched-column-behavior": "Fail on Unmatched Columns",
+          "Delete Keys": null,
+          "put-db-record-catalog-name": null,
+          "put-db-record-statement-type": "INSERT",
+          "put-db-record-update-keys": null,
+          "put-db-record-quoted-identifiers": "false",
+          "put-db-record-unmatched-field-behavior": "Ignore Unmatched Fields",
+          "put-db-record-max-batch-size": "1000",
+          "Database Dialect Service": "ca198f92-322f-398c-8260-a51e6a441c3b",
+          "Data Record Path": null,
+          "database-session-autocommit": "false",
+          "table-schema-cache-size": "100",
+          "put-db-record-quoted-table-identifiers": "false",
+          "Statement Type Record Path": null,
+          "Column Name Translation Pattern": null,
+          "put-db-record-translate-field-names": "false",
+          "put-db-record-dcbp-service": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+          "put-db-record-query-timeout": "0 seconds",
+          "Column Name Translation Strategy": "REMOVE_UNDERSCORE",
+          "rollback-on-failure": "false",
+          "put-db-record-binary-format": "UTF-8",
+          "db-type": "PostgreSQL",
+          "put-db-record-table-name": "pipeline_metrics",
+          "put-db-record-record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "put-db-record-allow-multiple-statements": {
+            "name": "put-db-record-allow-multiple-statements",
+            "displayName": "Allow Multiple SQL Statements",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-schema-name": {
+            "name": "put-db-record-schema-name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-field-containing-sql": {
+            "name": "put-db-record-field-containing-sql",
+            "displayName": "Field Containing SQL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-column-behavior": {
+            "name": "put-db-record-unmatched-column-behavior",
+            "displayName": "Unmatched Column Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Delete Keys": {
+            "name": "Delete Keys",
+            "displayName": "Delete Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-catalog-name": {
+            "name": "put-db-record-catalog-name",
+            "displayName": "Database Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-statement-type": {
+            "name": "put-db-record-statement-type",
+            "displayName": "Statement Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-update-keys": {
+            "name": "put-db-record-update-keys",
+            "displayName": "Update Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-identifiers": {
+            "name": "put-db-record-quoted-identifiers",
+            "displayName": "Quote Column Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-field-behavior": {
+            "name": "put-db-record-unmatched-field-behavior",
+            "displayName": "Unmatched Field Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-max-batch-size": {
+            "name": "put-db-record-max-batch-size",
+            "displayName": "Maximum Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Database Dialect Service": {
+            "name": "Database Dialect Service",
+            "displayName": "Database Dialect Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Data Record Path": {
+            "name": "Data Record Path",
+            "displayName": "Data Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "database-session-autocommit": {
+            "name": "database-session-autocommit",
+            "displayName": "Database Session AutoCommit",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "table-schema-cache-size": {
+            "name": "table-schema-cache-size",
+            "displayName": "Table Schema Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-table-identifiers": {
+            "name": "put-db-record-quoted-table-identifiers",
+            "displayName": "Quote Table Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Statement Type Record Path": {
+            "name": "Statement Type Record Path",
+            "displayName": "Statement Type Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Pattern": {
+            "name": "Column Name Translation Pattern",
+            "displayName": "Column Name Translation Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-translate-field-names": {
+            "name": "put-db-record-translate-field-names",
+            "displayName": "Translate Field Names",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-dcbp-service": {
+            "name": "put-db-record-dcbp-service",
+            "displayName": "Database Connection Pooling Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-query-timeout": {
+            "name": "put-db-record-query-timeout",
+            "displayName": "Max Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Strategy": {
+            "name": "Column Name Translation Strategy",
+            "displayName": "Column Name Translation Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "rollback-on-failure": {
+            "name": "rollback-on-failure",
+            "displayName": "Rollback On Failure",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-binary-format": {
+            "name": "put-db-record-binary-format",
+            "displayName": "Binary String Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "db-type": {
+            "name": "db-type",
+            "displayName": "Database Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-table-name": {
+            "name": "put-db-record-table-name",
+            "displayName": "Table Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-record-reader": {
+            "name": "put-db-record-record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "4ea6df76-c213-3ad7-92ea-9e14c424dc3a",
+        "instanceIdentifier": "105b2097-01a2-1000-e077-79ad9544a7ce",
+        "name": "Write 12-Ingest-FIRMS gold Parquet to ADLS",
+        "comments": "",
+        "position": {
+          "x": 1700.0,
+          "y": 900.0
+        },
+        "type": "org.apache.nifi.processors.azure.storage.PutAzureDataLakeStorage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-azure-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Base Temporary Path": "",
+          "Writing Strategy": "SIMPLE_WRITE",
+          "proxy-configuration-service": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Filesystem Name": "gold",
+          "File Name": "${UUID()}.parquet",
+          "File Resource Service": null,
+          "ADLS Credentials": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+          "Directory Name": "fire-frp-by-grid/dt=${now():format('yyyy-MM-dd','UTC')}",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Base Temporary Path": {
+            "name": "Base Temporary Path",
+            "displayName": "Base Temporary Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Writing Strategy": {
+            "name": "Writing Strategy",
+            "displayName": "Writing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Filesystem Name": {
+            "name": "Filesystem Name",
+            "displayName": "Filesystem Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Name": {
+            "name": "File Name",
+            "displayName": "File Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ADLS Credentials": {
+            "name": "ADLS Credentials",
+            "displayName": "ADLS Credentials",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory Name": {
+            "name": "Directory Name",
+            "displayName": "Directory Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "68080d0a-b5f8-3dfd-af7d-2dd8d0393ef8",
+        "instanceIdentifier": "0fd526ea-01a2-1000-8714-90f3907ce06d",
+        "name": "Retry fire database write",
+        "comments": "",
+        "position": {
+          "x": 1300.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "penalize-retries": "true",
+          "maximum-retries": "3",
+          "Fail on Non-numerical Overwrite": "false",
+          "reuse-mode": "fail",
+          "retry-attribute": "flowfile.retries"
+        },
+        "propertyDescriptors": {
+          "penalize-retries": {
+            "name": "penalize-retries",
+            "displayName": "Penalize Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "maximum-retries": {
+            "name": "maximum-retries",
+            "displayName": "Maximum Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Fail on Non-numerical Overwrite": {
+            "name": "Fail on Non-numerical Overwrite",
+            "displayName": "Fail on Non-numerical Overwrite",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "reuse-mode": {
+            "name": "reuse-mode",
+            "displayName": "Reuse Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "retry-attribute": {
+            "name": "retry-attribute",
+            "displayName": "Retry Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "8a637357-7112-38bf-b7d6-b4403de172f1",
+        "instanceIdentifier": "10543574-01a2-1000-c089-ecaf0ca06cfb",
+        "name": "Convert 12-Ingest-FIRMS records to Parquet",
+        "comments": "",
+        "position": {
+          "x": 750.0,
+          "y": 570.0
+        },
+        "type": "org.apache.nifi.processors.standard.ConvertRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Include Zero Record FlowFiles": "false",
+          "Record Writer": "2e6a6dab-d16f-3060-8301-0aef2e32a1d8",
+          "Record Reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "Include Zero Record FlowFiles": {
+            "name": "Include Zero Record FlowFiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Reader": {
+            "name": "Record Reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "72b50423-cac7-3a61-a965-83e16634195d",
+        "instanceIdentifier": "105a0ab8-01a2-1000-ff51-4ff6d4a324ad",
+        "name": "Count firms source records",
+        "comments": "",
+        "position": {
+          "x": 1000.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "dbf-default-precision": "10",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "include-zero-record-flowfiles": "true",
+          "metrics": "SELECT COUNT(*) AS records FROM FLOWFILE",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "metrics": {
+            "name": "metrics",
+            "displayName": "metrics",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "26a53ca5-0b19-3e87-891d-965f21b1afab",
+        "instanceIdentifier": "1054359b-01a2-1000-c947-c9fc0ccaa934",
+        "name": "Write 12-Ingest-FIRMS silver Parquet to ADLS",
+        "comments": "",
+        "position": {
+          "x": 1050.0,
+          "y": 570.0
+        },
+        "type": "org.apache.nifi.processors.azure.storage.PutAzureDataLakeStorage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-azure-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Base Temporary Path": "",
+          "Writing Strategy": "SIMPLE_WRITE",
+          "proxy-configuration-service": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Filesystem Name": "silver",
+          "File Name": "${UUID()}.parquet",
+          "File Resource Service": null,
+          "ADLS Credentials": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+          "Directory Name": "firms/dt=${now():format('yyyy-MM-dd','UTC')}/hour=${now():format('HH','UTC')}",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Base Temporary Path": {
+            "name": "Base Temporary Path",
+            "displayName": "Base Temporary Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Writing Strategy": {
+            "name": "Writing Strategy",
+            "displayName": "Writing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Filesystem Name": {
+            "name": "Filesystem Name",
+            "displayName": "Filesystem Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Name": {
+            "name": "File Name",
+            "displayName": "File Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ADLS Credentials": {
+            "name": "ADLS Credentials",
+            "displayName": "ADLS Credentials",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory Name": {
+            "name": "Directory Name",
+            "displayName": "Directory Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "6cc37bea-4251-330f-ba58-926cc2ec450b",
+        "instanceIdentifier": "105a0a97-01a2-1000-a8be-b53d71af22d1",
+        "name": "Capture firms batch metrics",
+        "comments": "",
+        "position": {
+          "x": 800.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "bytes": "${fileSize}",
+          "source": "firms",
+          "Stateful Variables Initial Value": null,
+          "status": "ok"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "bytes": {
+            "name": "bytes",
+            "displayName": "bytes",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "source": {
+            "name": "source",
+            "displayName": "source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "status": {
+            "name": "status",
+            "displayName": "status",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "bd08743e-3f91-33e9-87b1-84b4b14dd229",
+        "instanceIdentifier": "105a0add-01a2-1000-e6a3-03fe08f18183",
+        "name": "Read firms metric count",
+        "comments": "",
+        "position": {
+          "x": 1200.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "Max String Length": "20 MB",
+          "records": "$[0].records",
+          "Return Type": "scalar",
+          "Null Value Representation": "empty string",
+          "Path Not Found Behavior": "ignore"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "records": {
+            "name": "records",
+            "displayName": "records",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "e5737dff-644f-33cf-a33b-8f63ad50ad6f",
+        "instanceIdentifier": "0fd50bb5-01a2-1000-bbb9-d234cdc8703b",
+        "name": "Filter and shape fire detections",
+        "comments": "",
+        "position": {
+          "x": 1000.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "dbf-default-precision": "10",
+          "fires": "-- Filter and normalize FIRMS detections.\nSELECT CAST(latitude AS DOUBLE) AS latitude,\n       CAST(longitude AS DOUBLE) AS longitude,\n       CAST(bright_ti4 AS DOUBLE) AS brightness,\n       CAST(frp AS DOUBLE) AS frp,\n       confidence,\n       satellite,\n       daynight,\n       acq_date,\n       CAST(acq_time AS VARCHAR) AS acq_time,\n       CASE\n         WHEN CAST(frp AS DOUBLE) >= 100 THEN 'extreme'\n         WHEN CAST(frp AS DOUBLE) >= 20 THEN 'high'\n         WHEN CAST(frp AS DOUBLE) >= 5 THEN 'moderate'\n         ELSE 'low'\n       END AS frp_class\nFROM FLOWFILE\nWHERE confidence IN ('n', 'h')\n  AND CAST(latitude AS DOUBLE) IS NOT NULL\n  AND CAST(longitude AS DOUBLE) IS NOT NULL",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "include-zero-record-flowfiles": "false",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "fires": {
+            "name": "fires",
+            "displayName": "fires",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "66e94c45-a063-34df-b215-5634db4bf245",
+        "instanceIdentifier": "1017bec8-01a2-1000-0063-3c465a09ae18",
+        "name": "Prepare firms bronze path",
+        "comments": "",
+        "position": {
+          "x": 760.0,
+          "y": 430.0
+        },
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "path": "bronze/firms/dt=${now():format('yyyy-MM-dd','UTC')}/hour=${now():format('HH','UTC')}",
+          "Delete Attributes Expression": null,
+          "filename": "${UUID()}.csv",
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "Stateful Variables Initial Value": null
+        },
+        "propertyDescriptors": {
+          "path": {
+            "name": "path",
+            "displayName": "path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "filename": {
+            "name": "filename",
+            "displayName": "filename",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "b33241e4-911a-3e2c-a80d-6e2b1085afb4",
+        "instanceIdentifier": "1017bee6-01a2-1000-c807-2e69ee03adfe",
+        "name": "Gzip firms raw response",
+        "comments": "",
+        "position": {
+          "x": 980.0,
+          "y": 430.0
+        },
+        "type": "org.apache.nifi.processors.standard.CompressContent",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Compression Format": "gzip",
+          "Mode": "compress",
+          "Compression Level": "5",
+          "Update Filename": "true"
+        },
+        "propertyDescriptors": {
+          "Compression Format": {
+            "name": "Compression Format",
+            "displayName": "Compression Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Mode": {
+            "name": "Mode",
+            "displayName": "Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Compression Level": {
+            "name": "Compression Level",
+            "displayName": "Compression Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Update Filename": {
+            "name": "Update Filename",
+            "displayName": "Update Filename",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "29aedd55-ff9d-3e49-bcc0-302453b57c93",
+        "instanceIdentifier": "0fd514a8-01a2-1000-66fc-3b678a83acbf",
+        "name": "Upsert fire detections",
+        "comments": "",
+        "position": {
+          "x": 1300.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.PutDatabaseRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "put-db-record-allow-multiple-statements": "false",
+          "put-db-record-schema-name": null,
+          "put-db-record-field-containing-sql": null,
+          "put-db-record-unmatched-column-behavior": "Fail on Unmatched Columns",
+          "Delete Keys": null,
+          "put-db-record-catalog-name": null,
+          "put-db-record-statement-type": "UPSERT",
+          "put-db-record-update-keys": "latitude,longitude,acq_date,acq_time,satellite",
+          "put-db-record-quoted-identifiers": "false",
+          "put-db-record-unmatched-field-behavior": "Ignore Unmatched Fields",
+          "put-db-record-max-batch-size": "1000",
+          "Database Dialect Service": "ca198f92-322f-398c-8260-a51e6a441c3b",
+          "Data Record Path": null,
+          "database-session-autocommit": "false",
+          "table-schema-cache-size": "100",
+          "put-db-record-quoted-table-identifiers": "false",
+          "Statement Type Record Path": null,
+          "Column Name Translation Pattern": null,
+          "put-db-record-translate-field-names": "false",
+          "put-db-record-dcbp-service": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+          "put-db-record-query-timeout": "0 seconds",
+          "Column Name Translation Strategy": "REMOVE_UNDERSCORE",
+          "rollback-on-failure": "false",
+          "put-db-record-binary-format": "UTF-8",
+          "db-type": "PostgreSQL",
+          "put-db-record-table-name": "fires",
+          "put-db-record-record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "put-db-record-allow-multiple-statements": {
+            "name": "put-db-record-allow-multiple-statements",
+            "displayName": "Allow Multiple SQL Statements",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-schema-name": {
+            "name": "put-db-record-schema-name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-field-containing-sql": {
+            "name": "put-db-record-field-containing-sql",
+            "displayName": "Field Containing SQL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-column-behavior": {
+            "name": "put-db-record-unmatched-column-behavior",
+            "displayName": "Unmatched Column Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Delete Keys": {
+            "name": "Delete Keys",
+            "displayName": "Delete Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-catalog-name": {
+            "name": "put-db-record-catalog-name",
+            "displayName": "Database Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-statement-type": {
+            "name": "put-db-record-statement-type",
+            "displayName": "Statement Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-update-keys": {
+            "name": "put-db-record-update-keys",
+            "displayName": "Update Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-identifiers": {
+            "name": "put-db-record-quoted-identifiers",
+            "displayName": "Quote Column Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-field-behavior": {
+            "name": "put-db-record-unmatched-field-behavior",
+            "displayName": "Unmatched Field Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-max-batch-size": {
+            "name": "put-db-record-max-batch-size",
+            "displayName": "Maximum Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Database Dialect Service": {
+            "name": "Database Dialect Service",
+            "displayName": "Database Dialect Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Data Record Path": {
+            "name": "Data Record Path",
+            "displayName": "Data Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "database-session-autocommit": {
+            "name": "database-session-autocommit",
+            "displayName": "Database Session AutoCommit",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "table-schema-cache-size": {
+            "name": "table-schema-cache-size",
+            "displayName": "Table Schema Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-table-identifiers": {
+            "name": "put-db-record-quoted-table-identifiers",
+            "displayName": "Quote Table Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Statement Type Record Path": {
+            "name": "Statement Type Record Path",
+            "displayName": "Statement Type Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Pattern": {
+            "name": "Column Name Translation Pattern",
+            "displayName": "Column Name Translation Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-translate-field-names": {
+            "name": "put-db-record-translate-field-names",
+            "displayName": "Translate Field Names",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-dcbp-service": {
+            "name": "put-db-record-dcbp-service",
+            "displayName": "Database Connection Pooling Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-query-timeout": {
+            "name": "put-db-record-query-timeout",
+            "displayName": "Max Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Strategy": {
+            "name": "Column Name Translation Strategy",
+            "displayName": "Column Name Translation Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "rollback-on-failure": {
+            "name": "rollback-on-failure",
+            "displayName": "Rollback On Failure",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-binary-format": {
+            "name": "put-db-record-binary-format",
+            "displayName": "Binary String Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "db-type": {
+            "name": "db-type",
+            "displayName": "Database Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-table-name": {
+            "name": "put-db-record-table-name",
+            "displayName": "Table Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-record-reader": {
+            "name": "put-db-record-record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "d2dad70f-04f6-30c1-b5df-be8c6c2bc011",
+        "instanceIdentifier": "1017bf04-01a2-1000-5ee9-52282acf3a77",
+        "name": "Archive firms raw response to ADLS",
+        "comments": "",
+        "position": {
+          "x": 1200.0,
+          "y": 430.0
+        },
+        "type": "org.apache.nifi.processors.azure.storage.PutAzureDataLakeStorage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-azure-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Base Temporary Path": "",
+          "Writing Strategy": "SIMPLE_WRITE",
+          "proxy-configuration-service": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Filesystem Name": "bronze",
+          "File Name": "${filename}",
+          "File Resource Service": null,
+          "ADLS Credentials": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+          "Directory Name": "${path}",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Base Temporary Path": {
+            "name": "Base Temporary Path",
+            "displayName": "Base Temporary Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Writing Strategy": {
+            "name": "Writing Strategy",
+            "displayName": "Writing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Filesystem Name": {
+            "name": "Filesystem Name",
+            "displayName": "Filesystem Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Name": {
+            "name": "File Name",
+            "displayName": "File Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ADLS Credentials": {
+            "name": "ADLS Credentials",
+            "displayName": "ADLS Credentials",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory Name": {
+            "name": "Directory Name",
+            "displayName": "Directory Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "1836fde5-4e9a-3198-883e-8eeafed87586",
+        "instanceIdentifier": "105b2067-01a2-1000-2b12-a08b518252fc",
+        "name": "Aggregate 12-Ingest-FIRMS for gold",
+        "comments": "",
+        "position": {
+          "x": 1200.0,
+          "y": 900.0
+        },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "dbf-default-precision": "10",
+          "fire_grid": "SELECT CAST(FLOOR(latitude) AS INTEGER) AS latitude_grid, CAST(FLOOR(longitude) AS INTEGER) AS longitude_grid, COUNT(*) AS detections, SUM(frp) AS total_frp FROM FLOWFILE GROUP BY FLOOR(latitude), FLOOR(longitude)",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "include-zero-record-flowfiles": "true",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "fire_grid": {
+            "name": "fire_grid",
+            "displayName": "fire_grid",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "ef8faa74-613a-3253-a261-1afbeb579cc1",
+        "instanceIdentifier": "0fd4f950-01a2-1000-54cd-72f378aaf1e8",
+        "name": "Fetch FIRMS area CSV",
+        "comments": "",
+        "position": {
+          "x": 400.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.standard.InvokeHTTP",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Request Content-Encoding": "DISABLED",
+          "proxy-configuration-service": null,
+          "Request Multipart Form-Data Filename Enabled": "true",
+          "Request Chunked Transfer-Encoding Enabled": "false",
+          "Response Header Request Attributes Prefix": null,
+          "HTTP/2 Disabled": "False",
+          "Connection Timeout": "10 secs",
+          "Response Cookie Strategy": "DISABLED",
+          "Socket Read Timeout": "60 secs",
+          "Socket Idle Connections": "5",
+          "Request Body Enabled": "true",
+          "OAuth2 Access Token Refresh Strategy": "ON_TOKEN_EXPIRATION",
+          "HTTP URL": "#{firms.base.url}/#{firms.source}/#{firms.area}/1",
+          "Request OAuth2 Access Token Provider": null,
+          "Socket Idle Timeout": "5 mins",
+          "Response Redirects Enabled": "True",
+          "Socket Write Timeout": "15 secs",
+          "Request Header Attributes Pattern": null,
+          "Response FlowFile Naming Strategy": "RANDOM",
+          "Response Cache Enabled": "false",
+          "Request Date Header Enabled": "True",
+          "Request Failure Penalization Enabled": "false",
+          "Response Body Attribute Size": "256",
+          "SSL Context Service": null,
+          "Response Generation Required": "false",
+          "Request User-Agent": null,
+          "Response Header Request Attributes Enabled": "false",
+          "HTTP Method": "GET",
+          "Request Username": null,
+          "Request Content-Type": "${mime.type}",
+          "Response Body Attribute Name": null,
+          "Request Digest Authentication Enabled": "false",
+          "Request Multipart Form-Data Name": null,
+          "Response Cache Size": "10MB",
+          "Response Body Ignored": "false"
+        },
+        "propertyDescriptors": {
+          "Request Content-Encoding": {
+            "name": "Request Content-Encoding",
+            "displayName": "Request Content-Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Filename Enabled": {
+            "name": "Request Multipart Form-Data Filename Enabled",
+            "displayName": "Request Multipart Form-Data Filename Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Chunked Transfer-Encoding Enabled": {
+            "name": "Request Chunked Transfer-Encoding Enabled",
+            "displayName": "Request Chunked Transfer-Encoding Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Prefix": {
+            "name": "Response Header Request Attributes Prefix",
+            "displayName": "Response Header Request Attributes Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP/2 Disabled": {
+            "name": "HTTP/2 Disabled",
+            "displayName": "HTTP/2 Disabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Connection Timeout": {
+            "name": "Connection Timeout",
+            "displayName": "Connection Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cookie Strategy": {
+            "name": "Response Cookie Strategy",
+            "displayName": "Response Cookie Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Password": {
+            "name": "Request Password",
+            "displayName": "Request Password",
+            "identifiesControllerService": false,
+            "sensitive": true,
+            "dynamic": false
+          },
+          "Socket Read Timeout": {
+            "name": "Socket Read Timeout",
+            "displayName": "Socket Read Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Connections": {
+            "name": "Socket Idle Connections",
+            "displayName": "Socket Idle Connections",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Body Enabled": {
+            "name": "Request Body Enabled",
+            "displayName": "Request Body Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "OAuth2 Access Token Refresh Strategy": {
+            "name": "OAuth2 Access Token Refresh Strategy",
+            "displayName": "OAuth2 Access Token Refresh Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP URL": {
+            "name": "HTTP URL",
+            "displayName": "HTTP URL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request OAuth2 Access Token Provider": {
+            "name": "Request OAuth2 Access Token Provider",
+            "displayName": "Request OAuth2 Access Token Provider",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Timeout": {
+            "name": "Socket Idle Timeout",
+            "displayName": "Socket Idle Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Redirects Enabled": {
+            "name": "Response Redirects Enabled",
+            "displayName": "Response Redirects Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Write Timeout": {
+            "name": "Socket Write Timeout",
+            "displayName": "Socket Write Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Header Attributes Pattern": {
+            "name": "Request Header Attributes Pattern",
+            "displayName": "Request Header Attributes Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response FlowFile Naming Strategy": {
+            "name": "Response FlowFile Naming Strategy",
+            "displayName": "Response FlowFile Naming Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Enabled": {
+            "name": "Response Cache Enabled",
+            "displayName": "Response Cache Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Date Header Enabled": {
+            "name": "Request Date Header Enabled",
+            "displayName": "Request Date Header Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Failure Penalization Enabled": {
+            "name": "Request Failure Penalization Enabled",
+            "displayName": "Request Failure Penalization Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Size": {
+            "name": "Response Body Attribute Size",
+            "displayName": "Response Body Attribute Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "SSL Context Service": {
+            "name": "SSL Context Service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Generation Required": {
+            "name": "Response Generation Required",
+            "displayName": "Response Generation Required",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request User-Agent": {
+            "name": "Request User-Agent",
+            "displayName": "Request User-Agent",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Enabled": {
+            "name": "Response Header Request Attributes Enabled",
+            "displayName": "Response Header Request Attributes Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP Method": {
+            "name": "HTTP Method",
+            "displayName": "HTTP Method",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Username": {
+            "name": "Request Username",
+            "displayName": "Request Username",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Content-Type": {
+            "name": "Request Content-Type",
+            "displayName": "Request Content-Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Name": {
+            "name": "Response Body Attribute Name",
+            "displayName": "Response Body Attribute Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Digest Authentication Enabled": {
+            "name": "Request Digest Authentication Enabled",
+            "displayName": "Request Digest Authentication Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Name": {
+            "name": "Request Multipart Form-Data Name",
+            "displayName": "Request Multipart Form-Data Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Size": {
+            "name": "Response Cache Size",
+            "displayName": "Response Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Ignored": {
+            "name": "Response Body Ignored",
+            "displayName": "Response Body Ignored",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "Original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [
+      {
+        "identifier": "433a1fdd-e7ca-3dcd-9711-546764671bb7",
+        "instanceIdentifier": "105a0b9c-01a2-1000-9130-16e9a3a05443",
+        "source": {
+          "id": "72b50423-cac7-3a61-a965-83e16634195d",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Count firms source records",
+          "comments": "",
+          "instanceIdentifier": "105a0ab8-01a2-1000-ff51-4ff6d4a324ad"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "4eeb439c-bb55-32bf-b72a-205601c61179",
+        "instanceIdentifier": "0fd6f225-01a2-1000-9975-72fda8cf5c4c",
+        "source": {
+          "id": "7c692576-fee2-311a-b5b3-2cc3c282f64c",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Parse FIRMS CSV to JSON",
+          "comments": "",
+          "instanceIdentifier": "0fd5022b-01a2-1000-ec1a-c4e4433b7008"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "b5d60db5-a555-36a7-bb00-b50aa93d2e77",
+        "instanceIdentifier": "0fd6f069-01a2-1000-b808-49da1917ccfd",
+        "source": {
+          "id": "ef8faa74-613a-3253-a261-1afbeb579cc1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Fetch FIRMS area CSV",
+          "comments": "",
+          "instanceIdentifier": "0fd4f950-01a2-1000-54cd-72f378aaf1e8"
+        },
+        "destination": {
+          "id": "5159da47-4073-3b28-bb62-976948dffdfb",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Retry FIRMS request",
+          "comments": "",
+          "instanceIdentifier": "0fd51dec-01a2-1000-1f1b-e2c8df98ca2d"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "d41ebae7-1a25-3774-81b1-1d525c125c4e",
+        "instanceIdentifier": "0fd6f13d-01a2-1000-5bb2-c5a33891dbad",
+        "source": {
+          "id": "7c692576-fee2-311a-b5b3-2cc3c282f64c",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Parse FIRMS CSV to JSON",
+          "comments": "",
+          "instanceIdentifier": "0fd5022b-01a2-1000-ec1a-c4e4433b7008"
+        },
+        "destination": {
+          "id": "e5737dff-644f-33cf-a33b-8f63ad50ad6f",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Filter and shape fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd50bb5-01a2-1000-bbb9-d234cdc8703b"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "4b9ce6fe-675e-38b5-a77b-c2bb012afc0e",
+        "instanceIdentifier": "0fd6f2d6-01a2-1000-50c5-668bf3d950f5",
+        "source": {
+          "id": "e5737dff-644f-33cf-a33b-8f63ad50ad6f",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Filter and shape fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd50bb5-01a2-1000-bbb9-d234cdc8703b"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "dea4c19f-5a48-3403-81e5-3c947b354fda",
+        "instanceIdentifier": "0fd6f0fe-01a2-1000-c3cf-75044c2d5478",
+        "source": {
+          "id": "5159da47-4073-3b28-bb62-976948dffdfb",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Retry FIRMS request",
+          "comments": "",
+          "instanceIdentifier": "0fd51dec-01a2-1000-1f1b-e2c8df98ca2d"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded",
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "159d0441-43d3-303c-af38-b1d3bfb895bd",
+        "instanceIdentifier": "105b20cc-01a2-1000-d4e4-80127092ff27",
+        "source": {
+          "id": "1836fde5-4e9a-3198-883e-8eeafed87586",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Aggregate 12-Ingest-FIRMS for gold",
+          "comments": "",
+          "instanceIdentifier": "105b2067-01a2-1000-2b12-a08b518252fc"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "b83e5701-a0fc-38f8-b674-0885bffbecef",
+        "instanceIdentifier": "0fd6f5fe-01a2-1000-891a-1a21b4152fed",
+        "source": {
+          "id": "68080d0a-b5f8-3dfd-af7d-2dd8d0393ef8",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Retry fire database write",
+          "comments": "",
+          "instanceIdentifier": "0fd526ea-01a2-1000-8714-90f3907ce06d"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded",
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "1c0e5e27-d229-3a58-a8fb-3a7fa5a0d1ba",
+        "instanceIdentifier": "105435d5-01a2-1000-17a4-6661a89dfe90",
+        "source": {
+          "id": "8a637357-7112-38bf-b7d6-b4403de172f1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Convert 12-Ingest-FIRMS records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "10543574-01a2-1000-c089-ecaf0ca06cfb"
+        },
+        "destination": {
+          "id": "26a53ca5-0b19-3e87-891d-965f21b1afab",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Write 12-Ingest-FIRMS silver Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "1054359b-01a2-1000-c947-c9fc0ccaa934"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "68a08874-0a46-35b3-b1e8-5d3a950f733b",
+        "instanceIdentifier": "105a0bc9-01a2-1000-8635-6d8da265a208",
+        "source": {
+          "id": "9987e2e9-63db-3d88-903f-a618ecbf9f0a",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Serialize firms pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0afe-01a2-1000-3531-330552570dca"
+        },
+        "destination": {
+          "id": "0113fd0c-00b3-3fdc-856f-f84fcabb0680",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Store firms pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0b1c-01a2-1000-45c0-56460fbdd6d1"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "1776206f-8c86-3a53-875a-0602650169d6",
+        "instanceIdentifier": "105435c5-01a2-1000-58ef-2f49a3bf726b",
+        "source": {
+          "id": "e5737dff-644f-33cf-a33b-8f63ad50ad6f",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Filter and shape fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd50bb5-01a2-1000-bbb9-d234cdc8703b"
+        },
+        "destination": {
+          "id": "8a637357-7112-38bf-b7d6-b4403de172f1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Convert 12-Ingest-FIRMS records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "10543574-01a2-1000-c089-ecaf0ca06cfb"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "fires"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "dd6a5cf8-5cdf-3629-824d-5e2ce0a0b9b1",
+        "instanceIdentifier": "1017bf59-01a2-1000-8e6e-e3dc8548769d",
+        "name": "firms archive error",
+        "source": {
+          "id": "d2dad70f-04f6-30c1-b5df-be8c6c2bc011",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Archive firms raw response to ADLS",
+          "comments": "",
+          "instanceIdentifier": "1017bf04-01a2-1000-5ee9-52282acf3a77"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "4726d28f-d520-3962-ba30-3fa6a6cc0bc8",
+        "instanceIdentifier": "0fd6f337-01a2-1000-e93e-1d82176a1d8d",
+        "source": {
+          "id": "29aedd55-ff9d-3e49-bcc0-302453b57c93",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Upsert fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd514a8-01a2-1000-66fc-3b678a83acbf"
+        },
+        "destination": {
+          "id": "68080d0a-b5f8-3dfd-af7d-2dd8d0393ef8",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Retry fire database write",
+          "comments": "",
+          "instanceIdentifier": "0fd526ea-01a2-1000-8714-90f3907ce06d"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "1333a26b-96c2-3636-8178-147d85a5e3fd",
+        "instanceIdentifier": "1017bf4d-01a2-1000-f3c0-231c2c0446f5",
+        "name": "firms archive error",
+        "source": {
+          "id": "b33241e4-911a-3e2c-a80d-6e2b1085afb4",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Gzip firms raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bee6-01a2-1000-c807-2e69ee03adfe"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "63c9a198-a4b3-3caa-8c54-95a4d15d4ca7",
+        "instanceIdentifier": "0fd6f0a1-01a2-1000-d9dc-0b92351f83ad",
+        "source": {
+          "id": "ef8faa74-613a-3253-a261-1afbeb579cc1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Fetch FIRMS area CSV",
+          "comments": "",
+          "instanceIdentifier": "0fd4f950-01a2-1000-54cd-72f378aaf1e8"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "No Retry",
+          "Failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "7894b660-7898-3f93-a87d-cd4a45c2542d",
+        "instanceIdentifier": "105435e5-01a2-1000-de3a-018ffad91964",
+        "source": {
+          "id": "8a637357-7112-38bf-b7d6-b4403de172f1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Convert 12-Ingest-FIRMS records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "10543574-01a2-1000-c089-ecaf0ca06cfb"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "c21b3a9d-d6a2-30d8-8431-2555e535f8a2",
+        "instanceIdentifier": "105a0b76-01a2-1000-f551-2d946a859c0a",
+        "source": {
+          "id": "6cc37bea-4251-330f-ba58-926cc2ec450b",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Capture firms batch metrics",
+          "comments": "",
+          "instanceIdentifier": "105a0a97-01a2-1000-a8be-b53d71af22d1"
+        },
+        "destination": {
+          "id": "72b50423-cac7-3a61-a965-83e16634195d",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Count firms source records",
+          "comments": "",
+          "instanceIdentifier": "105a0ab8-01a2-1000-ff51-4ff6d4a324ad"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "47afee92-ccda-360a-bb68-7eda43bd5aa0",
+        "instanceIdentifier": "105435f6-01a2-1000-9d5b-6c145c99581c",
+        "source": {
+          "id": "26a53ca5-0b19-3e87-891d-965f21b1afab",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Write 12-Ingest-FIRMS silver Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "1054359b-01a2-1000-c947-c9fc0ccaa934"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "84db6299-cacb-342d-812d-d3ce1976c5ea",
+        "instanceIdentifier": "105b20e3-01a2-1000-0dd6-4135a4400f5c",
+        "source": {
+          "id": "f43948c5-48f4-3753-8448-83d988d456a7",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Convert 12-Ingest-FIRMS gold aggregate to Parquet",
+          "comments": "",
+          "instanceIdentifier": "105b207e-01a2-1000-ea03-acc4e67f67d3"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "bb74e923-942e-3de8-9600-85037f528eaf",
+        "instanceIdentifier": "1017bf42-01a2-1000-ab15-fdbb976dc152",
+        "name": "firms gzip archive",
+        "source": {
+          "id": "b33241e4-911a-3e2c-a80d-6e2b1085afb4",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Gzip firms raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bee6-01a2-1000-c807-2e69ee03adfe"
+        },
+        "destination": {
+          "id": "d2dad70f-04f6-30c1-b5df-be8c6c2bc011",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Archive firms raw response to ADLS",
+          "comments": "",
+          "instanceIdentifier": "1017bf04-01a2-1000-5ee9-52282acf3a77"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "89b2947a-4d5a-37e1-9ea1-fa9c6ecd6b98",
+        "instanceIdentifier": "105a0b66-01a2-1000-3a13-9099f0e670e0",
+        "source": {
+          "id": "29aedd55-ff9d-3e49-bcc0-302453b57c93",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Upsert fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd514a8-01a2-1000-66fc-3b678a83acbf"
+        },
+        "destination": {
+          "id": "6cc37bea-4251-330f-ba58-926cc2ec450b",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Capture firms batch metrics",
+          "comments": "",
+          "instanceIdentifier": "105a0a97-01a2-1000-a8be-b53d71af22d1"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "d9d8d431-d8c4-393e-b5ff-ba2b1318dc9b",
+        "instanceIdentifier": "0fd6f25b-01a2-1000-9258-bf01bb573e42",
+        "source": {
+          "id": "e5737dff-644f-33cf-a33b-8f63ad50ad6f",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Filter and shape fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd50bb5-01a2-1000-bbb9-d234cdc8703b"
+        },
+        "destination": {
+          "id": "29aedd55-ff9d-3e49-bcc0-302453b57c93",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Upsert fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd514a8-01a2-1000-66fc-3b678a83acbf"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "fires"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "6db48a8f-b60b-368a-8652-397b71329587",
+        "instanceIdentifier": "0fd6f032-01a2-1000-c126-896444fe4e36",
+        "source": {
+          "id": "ef8faa74-613a-3253-a261-1afbeb579cc1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Fetch FIRMS area CSV",
+          "comments": "",
+          "instanceIdentifier": "0fd4f950-01a2-1000-54cd-72f378aaf1e8"
+        },
+        "destination": {
+          "id": "7c692576-fee2-311a-b5b3-2cc3c282f64c",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Parse FIRMS CSV to JSON",
+          "comments": "",
+          "instanceIdentifier": "0fd5022b-01a2-1000-ec1a-c4e4433b7008"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Response"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "951bedd4-b15e-38d2-826e-646f878f484c",
+        "instanceIdentifier": "105a0bac-01a2-1000-6e25-1be28147446c",
+        "source": {
+          "id": "bd08743e-3f91-33e9-87b1-84b4b14dd229",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Read firms metric count",
+          "comments": "",
+          "instanceIdentifier": "105a0add-01a2-1000-e6a3-03fe08f18183"
+        },
+        "destination": {
+          "id": "9987e2e9-63db-3d88-903f-a618ecbf9f0a",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Serialize firms pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0afe-01a2-1000-3531-330552570dca"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "matched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "2e36a4c2-e3f4-3b1b-9667-92dffc5f1a71",
+        "instanceIdentifier": "0fd6f0cb-01a2-1000-dfcd-e1a67681cbb3",
+        "source": {
+          "id": "5159da47-4073-3b28-bb62-976948dffdfb",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Retry FIRMS request",
+          "comments": "",
+          "instanceIdentifier": "0fd51dec-01a2-1000-1f1b-e2c8df98ca2d"
+        },
+        "destination": {
+          "id": "ef8faa74-613a-3253-a261-1afbeb579cc1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Fetch FIRMS area CSV",
+          "comments": "",
+          "instanceIdentifier": "0fd4f950-01a2-1000-54cd-72f378aaf1e8"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "bb6216a9-703a-3c5d-aaae-7f9d0126a702",
+        "instanceIdentifier": "105b20d8-01a2-1000-eb02-6df51a20751e",
+        "source": {
+          "id": "f43948c5-48f4-3753-8448-83d988d456a7",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Convert 12-Ingest-FIRMS gold aggregate to Parquet",
+          "comments": "",
+          "instanceIdentifier": "105b207e-01a2-1000-ea03-acc4e67f67d3"
+        },
+        "destination": {
+          "id": "4ea6df76-c213-3ad7-92ea-9e14c424dc3a",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Write 12-Ingest-FIRMS gold Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "105b2097-01a2-1000-e077-79ad9544a7ce"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "2698cb6c-bc56-3c09-9f5b-c0d3b6ef0e12",
+        "instanceIdentifier": "0fd6efe9-01a2-1000-5dd4-348f77bf949c",
+        "source": {
+          "id": "a8d25690-f6e6-31c9-9d00-195213295746",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Generate hourly FIRMS tick",
+          "comments": "",
+          "instanceIdentifier": "0fd4f08c-01a2-1000-9e47-ff6ed72a1e97"
+        },
+        "destination": {
+          "id": "ef8faa74-613a-3253-a261-1afbeb579cc1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Fetch FIRMS area CSV",
+          "comments": "",
+          "instanceIdentifier": "0fd4f950-01a2-1000-54cd-72f378aaf1e8"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "59f3c5fe-90da-3290-bd75-c2347700fb2e",
+        "instanceIdentifier": "105a0be5-01a2-1000-9d16-793b13c53e8f",
+        "source": {
+          "id": "0113fd0c-00b3-3fdc-856f-f84fcabb0680",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Store firms pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0b1c-01a2-1000-45c0-56460fbdd6d1"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "44e017c7-aad8-3b80-b017-9f65bbb8f854",
+        "instanceIdentifier": "0fd6f5be-01a2-1000-8691-3251b55d823e",
+        "source": {
+          "id": "68080d0a-b5f8-3dfd-af7d-2dd8d0393ef8",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Retry fire database write",
+          "comments": "",
+          "instanceIdentifier": "0fd526ea-01a2-1000-8714-90f3907ce06d"
+        },
+        "destination": {
+          "id": "29aedd55-ff9d-3e49-bcc0-302453b57c93",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Upsert fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd514a8-01a2-1000-66fc-3b678a83acbf"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "c0f55814-2262-3197-b2b1-47f37e2b7923",
+        "instanceIdentifier": "105a0b89-01a2-1000-ab82-5d498f15b570",
+        "source": {
+          "id": "72b50423-cac7-3a61-a965-83e16634195d",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Count firms source records",
+          "comments": "",
+          "instanceIdentifier": "105a0ab8-01a2-1000-ff51-4ff6d4a324ad"
+        },
+        "destination": {
+          "id": "bd08743e-3f91-33e9-87b1-84b4b14dd229",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Read firms metric count",
+          "comments": "",
+          "instanceIdentifier": "105a0add-01a2-1000-e6a3-03fe08f18183"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "metrics"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "fc068e6d-9365-309b-a3d0-d71ecf1349c1",
+        "instanceIdentifier": "0fd6f375-01a2-1000-488c-5508141307e3",
+        "source": {
+          "id": "29aedd55-ff9d-3e49-bcc0-302453b57c93",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Upsert fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd514a8-01a2-1000-66fc-3b678a83acbf"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "398dea12-9424-36f4-bf21-89c2a320b84e",
+        "instanceIdentifier": "105b20b1-01a2-1000-92e2-17f4a9147962",
+        "source": {
+          "id": "e5737dff-644f-33cf-a33b-8f63ad50ad6f",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Filter and shape fire detections",
+          "comments": "",
+          "instanceIdentifier": "0fd50bb5-01a2-1000-bbb9-d234cdc8703b"
+        },
+        "destination": {
+          "id": "1836fde5-4e9a-3198-883e-8eeafed87586",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Aggregate 12-Ingest-FIRMS for gold",
+          "comments": "",
+          "instanceIdentifier": "105b2067-01a2-1000-2b12-a08b518252fc"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "fires"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "35501788-0433-3383-92a0-69eeabc2184c",
+        "instanceIdentifier": "1017bf2b-01a2-1000-a472-5ce0d9d715b9",
+        "name": "firms raw response fork",
+        "source": {
+          "id": "ef8faa74-613a-3253-a261-1afbeb579cc1",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Fetch FIRMS area CSV",
+          "comments": "",
+          "instanceIdentifier": "0fd4f950-01a2-1000-54cd-72f378aaf1e8"
+        },
+        "destination": {
+          "id": "66e94c45-a063-34df-b215-5634db4bf245",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Prepare firms bronze path",
+          "comments": "",
+          "instanceIdentifier": "1017bec8-01a2-1000-0063-3c465a09ae18"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Response"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "a66c78b1-dc78-312d-a89f-e002024d8c1b",
+        "instanceIdentifier": "1017bf37-01a2-1000-2b0c-15363f08eab7",
+        "name": "firms archive metadata",
+        "source": {
+          "id": "66e94c45-a063-34df-b215-5634db4bf245",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Prepare firms bronze path",
+          "comments": "",
+          "instanceIdentifier": "1017bec8-01a2-1000-0063-3c465a09ae18"
+        },
+        "destination": {
+          "id": "b33241e4-911a-3e2c-a80d-6e2b1085afb4",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Gzip firms raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bee6-01a2-1000-c807-2e69ee03adfe"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "52dd80c0-87df-3105-888b-c3106007916a",
+        "instanceIdentifier": "105b20ef-01a2-1000-2c3e-bd52131f2121",
+        "source": {
+          "id": "4ea6df76-c213-3ad7-92ea-9e14c424dc3a",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Write 12-Ingest-FIRMS gold Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "105b2097-01a2-1000-e077-79ad9544a7ce"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "500d7f11-9e07-310b-9548-b2cb0331ad77",
+        "instanceIdentifier": "105a0bd7-01a2-1000-d110-d7922882ee9a",
+        "source": {
+          "id": "9987e2e9-63db-3d88-903f-a618ecbf9f0a",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Serialize firms pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0afe-01a2-1000-3531-330552570dca"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "c49cea44-e7cd-3a32-9890-5fd36610b073",
+        "instanceIdentifier": "105a0bba-01a2-1000-39e0-36b3dd274787",
+        "source": {
+          "id": "bd08743e-3f91-33e9-87b1-84b4b14dd229",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Read firms metric count",
+          "comments": "",
+          "instanceIdentifier": "105a0add-01a2-1000-e6a3-03fe08f18183"
+        },
+        "destination": {
+          "id": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+          "type": "FUNNEL",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      },
+      {
+        "identifier": "219ffebf-1492-3f2a-ba33-6f58aad48dff",
+        "instanceIdentifier": "105b20bf-01a2-1000-095e-17b84e4e821a",
+        "source": {
+          "id": "1836fde5-4e9a-3198-883e-8eeafed87586",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Aggregate 12-Ingest-FIRMS for gold",
+          "comments": "",
+          "instanceIdentifier": "105b2067-01a2-1000-2b12-a08b518252fc"
+        },
+        "destination": {
+          "id": "f43948c5-48f4-3753-8448-83d988d456a7",
+          "type": "PROCESSOR",
+          "groupId": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8",
+          "name": "Convert 12-Ingest-FIRMS gold aggregate to Parquet",
+          "comments": "",
+          "instanceIdentifier": "105b207e-01a2-1000-ea03-acc4e67f67d3"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "fire_grid"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      }
+    ],
+    "labels": [],
+    "funnels": [
+      {
+        "identifier": "23d6fdd0-1c8d-3862-bff2-b313e78e7867",
+        "instanceIdentifier": "0fd539b3-01a2-1000-09c6-4cb48f4476b6",
+        "position": {
+          "x": 1100.0,
+          "y": 550.0
+        },
+        "componentType": "FUNNEL",
+        "groupIdentifier": "66aa7f7c-945b-33c8-a6dc-05a2da3e10b8"
+      }
+    ],
+    "controllerServices": [],
+    "parameterContextName": "events-params",
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "INHERITED",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP"
+  },
+  "externalControllerServices": {
+    "ca198f92-322f-398c-8260-a51e6a441c3b": {
+      "identifier": "ca198f92-322f-398c-8260-a51e6a441c3b",
+      "name": "Events database dialect"
+    },
+    "2e6a6dab-d16f-3060-8301-0aef2e32a1d8": {
+      "identifier": "2e6a6dab-d16f-3060-8301-0aef2e32a1d8",
+      "name": "Events Parquet writer"
+    },
+    "2b38dac5-adb3-36dc-91ab-96eacfc29a8d": {
+      "identifier": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+      "name": "Events PostgreSQL pool"
+    },
+    "7d866e70-9344-3a9a-8cab-b536fb25e0e5": {
+      "identifier": "7d866e70-9344-3a9a-8cab-b536fb25e0e5",
+      "name": "Events CSV reader"
+    },
+    "7fb11a70-2ad1-3f60-a188-fa1923802209": {
+      "identifier": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+      "name": "Events JSON reader"
+    },
+    "9877c7ac-3784-3c91-95f8-c33f37fa8016": {
+      "identifier": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+      "name": "Events ADLS Gen2 credentials"
+    },
+    "e3188737-953a-3bf4-8e9c-e5aaf33e545e": {
+      "identifier": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+      "name": "Events JSON writer"
+    }
+  },
+  "parameterContexts": {
+    "events-params": {
+      "name": "events-params",
+      "parameters": [
+        {
+          "name": "pg.password",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.account.name",
+          "sensitive": true,
+          "provided": false,
+          "value": "nifistorage1"
+        },
+        {
+          "name": "firms.map.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "usgs.feed",
+          "sensitive": false,
+          "provided": false,
+          "value": "all_hour.geojson"
+        },
+        {
+          "name": "opensky.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://opensky-network.org/api"
+        },
+        {
+          "name": "alert.function.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "firms.area",
+          "sensitive": false,
+          "provided": false,
+          "value": "world"
+        },
+        {
+          "name": "firms.source",
+          "sensitive": false,
+          "provided": false,
+          "value": "VIIRS_SNPP_NRT"
+        },
+        {
+          "name": "openmeteo.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://api.open-meteo.com/v1/forecast"
+        },
+        {
+          "name": "quake.alert.min.mag",
+          "sensitive": false,
+          "provided": false,
+          "value": "5.5"
+        },
+        {
+          "name": "opensky.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "pg.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "jdbc:postgresql://postgres:5432/events"
+        },
+        {
+          "name": "opensky.token.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
+        },
+        {
+          "name": "usgs.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary"
+        },
+        {
+          "name": "adls.tenant.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "opensky.client.id",
+          "sensitive": false,
+          "provided": false,
+          "value": "amine_777-api-client"
+        },
+        {
+          "name": "pg.user",
+          "sensitive": false,
+          "provided": false,
+          "value": "nifi_writer"
+        },
+        {
+          "name": "archive.enabled",
+          "sensitive": false,
+          "provided": false,
+          "value": "true"
+        },
+        {
+          "name": "firms.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "http://mock-api:9000/firms-live"
+        },
+        {
+          "name": "alert.function.url",
+          "sensitive": false,
+          "provided": false,
+          "value": ""
+        }
+      ],
+      "inheritedParameterContexts": [],
+      "componentType": "PARAMETER_CONTEXT"
+    }
+  },
+  "flowEncodingVersion": "1.0",
+  "parameterProviders": {},
+  "latest": false
+}

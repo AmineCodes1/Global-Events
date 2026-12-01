@@ -1,0 +1,10 @@
+{
+  "type":"record","name":"Alert","namespace":"events",
+  "fields":[
+    {"name":"o_alert_id","type":"long"},
+    {"name":"o_type","type":"string"},
+    {"name":"o_severity","type":"string"},
+    {"name":"o_title","type":"string"},
+    {"name":"o_message","type":"string"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "QuakeWeather",
+  "namespace": "events",
+  "fields": [
+    {"name":"quake_id","type":"string"},
+    {"name":"temperature_c","type":["null","double"],"default":null},
+    {"name":"wind_speed_ms","type":["null","double"],"default":null},
+    {"name":"precipitation_mm","type":["null","double"],"default":null}
+  ]
+}

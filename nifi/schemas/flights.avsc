@@ -1,0 +1,21 @@
+{
+  "type": "record",
+  "name": "Flight",
+  "namespace": "events",
+  "fields": [
+    {"name":"icao24","type":["null","string"],"default":null},
+    {"name":"callsign","type":["null","string"],"default":null},
+    {"name":"origin_country","type":["null","string"],"default":null},
+    {"name":"continent","type":["null","string"],"default":null},
+    {"name":"longitude","type":["null","double"],"default":null},
+    {"name":"latitude","type":["null","double"],"default":null},
+    {"name":"baro_altitude_m","type":["null","double"],"default":null},
+    {"name":"geo_altitude_m","type":["null","double"],"default":null},
+    {"name":"velocity_ms","type":["null","double"],"default":null},
+    {"name":"heading_deg","type":["null","double"],"default":null},
+    {"name":"vertical_rate_ms","type":["null","double"],"default":null},
+    {"name":"on_ground","type":["null","boolean"],"default":null},
+    {"name":"squawk","type":["null","string"],"default":null},
+    {"name":"last_contact_epoch","type":["null","long"],"default":null}
+  ]
+}

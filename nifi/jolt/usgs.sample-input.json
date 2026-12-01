@@ -1,0 +1,20 @@
+{
+  "features": [
+    {
+      "id": "test-quake",
+      "properties": {
+        "mag": 7.2,
+        "magType": "mww",
+        "place": "Strait of Gibraltar",
+        "time": 1700000000000,
+        "updated": 1700000001000,
+        "tsunami": 1,
+        "sig": 1500,
+        "url": "https://example.org"
+      },
+      "geometry": {
+        "coordinates": [-5.6, 36.0, 10.0]
+      }
+    }
+  ]
+}

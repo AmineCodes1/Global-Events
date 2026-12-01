@@ -1,0 +1,5169 @@
+{
+  "flowContents": {
+    "identifier": "4b90145a-b974-3674-befb-262c70f4bd2c",
+    "instanceIdentifier": "0fb322f5-01a2-1000-48f4-7021b726565e",
+    "name": "10-Ingest-OpenSky",
+    "comments": "",
+    "position": {
+      "x": 432.0,
+      "y": -8.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "3648af11-15a3-3253-9306-b1c4e69ed3ff",
+        "instanceIdentifier": "105b1fae-01a2-1000-0594-f09196e4f25d",
+        "name": "Convert 10-Ingest-OpenSky gold aggregate to Parquet",
+        "comments": "",
+        "position": {
+          "x": 1450.0,
+          "y": 900.0
+        },
+        "type": "org.apache.nifi.processors.standard.ConvertRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Include Zero Record FlowFiles": "false",
+          "Record Writer": "2e6a6dab-d16f-3060-8301-0aef2e32a1d8",
+          "Record Reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "Include Zero Record FlowFiles": {
+            "name": "Include Zero Record FlowFiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Reader": {
+            "name": "Record Reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "fe40aa27-edcd-3987-a650-608dbbdf928a",
+        "instanceIdentifier": "105b1fc9-01a2-1000-9f59-a2179a8dd7ed",
+        "name": "Write 10-Ingest-OpenSky gold Parquet to ADLS",
+        "comments": "",
+        "position": {
+          "x": 1700.0,
+          "y": 900.0
+        },
+        "type": "org.apache.nifi.processors.azure.storage.PutAzureDataLakeStorage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-azure-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Base Temporary Path": "",
+          "Writing Strategy": "SIMPLE_WRITE",
+          "proxy-configuration-service": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Filesystem Name": "gold",
+          "File Name": "${UUID()}.parquet",
+          "File Resource Service": null,
+          "ADLS Credentials": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+          "Directory Name": "flights-by-continent/dt=${now():format('yyyy-MM-dd','UTC')}",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Base Temporary Path": {
+            "name": "Base Temporary Path",
+            "displayName": "Base Temporary Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Writing Strategy": {
+            "name": "Writing Strategy",
+            "displayName": "Writing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Filesystem Name": {
+            "name": "Filesystem Name",
+            "displayName": "Filesystem Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Name": {
+            "name": "File Name",
+            "displayName": "File Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ADLS Credentials": {
+            "name": "ADLS Credentials",
+            "displayName": "ADLS Credentials",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory Name": {
+            "name": "Directory Name",
+            "displayName": "Directory Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "d78b5888-5c01-3323-967b-6497a2995507",
+        "instanceIdentifier": "105a0cb8-01a2-1000-661b-3b884fbc38fb",
+        "name": "Store opensky pipeline metric",
+        "comments": "",
+        "position": {
+          "x": 1950.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.PutDatabaseRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "put-db-record-allow-multiple-statements": "false",
+          "put-db-record-schema-name": null,
+          "put-db-record-field-containing-sql": null,
+          "put-db-record-unmatched-column-behavior": "Fail on Unmatched Columns",
+          "Delete Keys": null,
+          "put-db-record-catalog-name": null,
+          "put-db-record-statement-type": "INSERT",
+          "put-db-record-update-keys": null,
+          "put-db-record-quoted-identifiers": "false",
+          "put-db-record-unmatched-field-behavior": "Ignore Unmatched Fields",
+          "put-db-record-max-batch-size": "1000",
+          "Database Dialect Service": "ca198f92-322f-398c-8260-a51e6a441c3b",
+          "Data Record Path": null,
+          "database-session-autocommit": "false",
+          "table-schema-cache-size": "100",
+          "put-db-record-quoted-table-identifiers": "false",
+          "Statement Type Record Path": null,
+          "Column Name Translation Pattern": null,
+          "put-db-record-translate-field-names": "false",
+          "put-db-record-dcbp-service": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+          "put-db-record-query-timeout": "0 seconds",
+          "Column Name Translation Strategy": "REMOVE_UNDERSCORE",
+          "rollback-on-failure": "false",
+          "put-db-record-binary-format": "UTF-8",
+          "db-type": "PostgreSQL",
+          "put-db-record-table-name": "pipeline_metrics",
+          "put-db-record-record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "put-db-record-allow-multiple-statements": {
+            "name": "put-db-record-allow-multiple-statements",
+            "displayName": "Allow Multiple SQL Statements",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-schema-name": {
+            "name": "put-db-record-schema-name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-field-containing-sql": {
+            "name": "put-db-record-field-containing-sql",
+            "displayName": "Field Containing SQL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-column-behavior": {
+            "name": "put-db-record-unmatched-column-behavior",
+            "displayName": "Unmatched Column Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Delete Keys": {
+            "name": "Delete Keys",
+            "displayName": "Delete Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-catalog-name": {
+            "name": "put-db-record-catalog-name",
+            "displayName": "Database Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-statement-type": {
+            "name": "put-db-record-statement-type",
+            "displayName": "Statement Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-update-keys": {
+            "name": "put-db-record-update-keys",
+            "displayName": "Update Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-identifiers": {
+            "name": "put-db-record-quoted-identifiers",
+            "displayName": "Quote Column Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-field-behavior": {
+            "name": "put-db-record-unmatched-field-behavior",
+            "displayName": "Unmatched Field Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-max-batch-size": {
+            "name": "put-db-record-max-batch-size",
+            "displayName": "Maximum Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Database Dialect Service": {
+            "name": "Database Dialect Service",
+            "displayName": "Database Dialect Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Data Record Path": {
+            "name": "Data Record Path",
+            "displayName": "Data Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "database-session-autocommit": {
+            "name": "database-session-autocommit",
+            "displayName": "Database Session AutoCommit",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "table-schema-cache-size": {
+            "name": "table-schema-cache-size",
+            "displayName": "Table Schema Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-table-identifiers": {
+            "name": "put-db-record-quoted-table-identifiers",
+            "displayName": "Quote Table Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Statement Type Record Path": {
+            "name": "Statement Type Record Path",
+            "displayName": "Statement Type Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Pattern": {
+            "name": "Column Name Translation Pattern",
+            "displayName": "Column Name Translation Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-translate-field-names": {
+            "name": "put-db-record-translate-field-names",
+            "displayName": "Translate Field Names",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-dcbp-service": {
+            "name": "put-db-record-dcbp-service",
+            "displayName": "Database Connection Pooling Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-query-timeout": {
+            "name": "put-db-record-query-timeout",
+            "displayName": "Max Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Strategy": {
+            "name": "Column Name Translation Strategy",
+            "displayName": "Column Name Translation Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "rollback-on-failure": {
+            "name": "rollback-on-failure",
+            "displayName": "Rollback On Failure",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-binary-format": {
+            "name": "put-db-record-binary-format",
+            "displayName": "Binary String Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "db-type": {
+            "name": "db-type",
+            "displayName": "Database Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-table-name": {
+            "name": "put-db-record-table-name",
+            "displayName": "Table Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-record-reader": {
+            "name": "put-db-record-record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "9caae302-b125-3fe0-a737-799d99072707",
+        "instanceIdentifier": "0fe4ada2-01a2-1000-78ea-ce95184857f4",
+        "name": "Retry OpenSky request",
+        "comments": "",
+        "position": {
+          "x": 900.0,
+          "y": -100.0
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "penalize-retries": "true",
+          "maximum-retries": "3",
+          "Fail on Non-numerical Overwrite": "false",
+          "reuse-mode": "fail",
+          "retry-attribute": "flowfile.retries"
+        },
+        "propertyDescriptors": {
+          "penalize-retries": {
+            "name": "penalize-retries",
+            "displayName": "Penalize Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "maximum-retries": {
+            "name": "maximum-retries",
+            "displayName": "Maximum Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Fail on Non-numerical Overwrite": {
+            "name": "Fail on Non-numerical Overwrite",
+            "displayName": "Fail on Non-numerical Overwrite",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "reuse-mode": {
+            "name": "reuse-mode",
+            "displayName": "Reuse Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "retry-attribute": {
+            "name": "retry-attribute",
+            "displayName": "Retry Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "3b415f5c-81d4-328c-9764-44ed80682d3e",
+        "instanceIdentifier": "1054362f-01a2-1000-e8d1-0e0b16c2e5d7",
+        "name": "Convert 10-Ingest-OpenSky records to Parquet",
+        "comments": "",
+        "position": {
+          "x": 950.0,
+          "y": 570.0
+        },
+        "type": "org.apache.nifi.processors.standard.ConvertRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Include Zero Record FlowFiles": "false",
+          "Record Writer": "2e6a6dab-d16f-3060-8301-0aef2e32a1d8",
+          "Record Reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "Include Zero Record FlowFiles": {
+            "name": "Include Zero Record FlowFiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Reader": {
+            "name": "Record Reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "819a4262-0812-3ff2-b7be-f2e1a7895b5d",
+        "instanceIdentifier": "0fe4ad21-01a2-1000-4f13-ee4aebf1f2de",
+        "name": "Select replay or live",
+        "comments": "",
+        "position": {
+          "x": 440.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Routing Strategy": "Route to Property name",
+          "replay": "${opensky.base.url:startsWith('http://mock-api:9000/opensky')}",
+          "live": "${opensky.base.url:startsWith('https://opensky-network.org/api')}"
+        },
+        "propertyDescriptors": {
+          "Routing Strategy": {
+            "name": "Routing Strategy",
+            "displayName": "Routing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "replay": {
+            "name": "replay",
+            "displayName": "replay",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "live": {
+            "name": "live",
+            "displayName": "live",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "c48de4b6-a445-3b77-8ba9-22fbbeca434f",
+        "instanceIdentifier": "1017bd53-01a2-1000-ec64-63a8632aae2f",
+        "name": "Prepare opensky bronze path",
+        "comments": "",
+        "position": {
+          "x": 760.0,
+          "y": 650.0
+        },
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "path": "bronze/opensky/dt=${now():format('yyyy-MM-dd','UTC')}/hour=${now():format('HH','UTC')}",
+          "Delete Attributes Expression": null,
+          "filename": "${UUID()}.json",
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "Stateful Variables Initial Value": null
+        },
+        "propertyDescriptors": {
+          "path": {
+            "name": "path",
+            "displayName": "path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "filename": {
+            "name": "filename",
+            "displayName": "filename",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "84fe5e40-c306-3e81-a8dc-461e82d0ec3e",
+        "instanceIdentifier": "0fe4ae86-01a2-1000-908d-c4311ec6237f",
+        "name": "Shape flight records",
+        "comments": "",
+        "position": {
+          "x": 1340.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "dbf-default-precision": "10",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "include-zero-record-flowfiles": "false",
+          "flights": "-- Rename OpenSky array fields to the Postgres-shaped record fields.\nSELECT icao24,\n       TRIM(callsign) AS callsign,\n       origin_country,\n       continent,\n       longitude,\n       latitude,\n       baro_altitude AS baro_altitude_m,\n       geo_altitude AS geo_altitude_m,\n       velocity AS velocity_ms,\n       true_track AS heading_deg,\n       vertical_rate AS vertical_rate_ms,\n       on_ground,\n       squawk,\n       last_contact_epoch\nFROM FLOWFILE\n",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "flights": {
+            "name": "flights",
+            "displayName": "flights",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "a928cfcc-d2bc-3258-8350-f4f17fe76bf2",
+        "instanceIdentifier": "105a0c9d-01a2-1000-b864-f1e3c3d9c85d",
+        "name": "Serialize opensky pipeline metric",
+        "comments": "",
+        "position": {
+          "x": 1750.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.AttributesToJSON",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "attributes-to-json-regex": null,
+          "Destination": "flowfile-content",
+          "Null Value": "false",
+          "Attributes List": "source,status,records,bytes",
+          "Pretty Print": "false",
+          "Include Core Attributes": "false",
+          "JSON Handling Strategy": "ESCAPED"
+        },
+        "propertyDescriptors": {
+          "attributes-to-json-regex": {
+            "name": "attributes-to-json-regex",
+            "displayName": "Attributes Regular Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value": {
+            "name": "Null Value",
+            "displayName": "Null Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Attributes List": {
+            "name": "Attributes List",
+            "displayName": "Attributes List",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Pretty Print": {
+            "name": "Pretty Print",
+            "displayName": "Pretty Print",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Include Core Attributes": {
+            "name": "Include Core Attributes",
+            "displayName": "Include Core Attributes",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "JSON Handling Strategy": {
+            "name": "JSON Handling Strategy",
+            "displayName": "JSON Handling Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "ed06766b-238d-3819-9877-8d1c0259040f",
+        "instanceIdentifier": "0fe4ac58-01a2-1000-2d13-834e4a465570",
+        "name": "Generate OpenSky poll",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.standard.GenerateFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "character-set": "UTF-8",
+          "File Size": "0B",
+          "mime-type": null,
+          "generate-ff-custom-text": null,
+          "Batch Size": "1",
+          "Unique FlowFiles": "false",
+          "Data Format": "Text"
+        },
+        "propertyDescriptors": {
+          "character-set": {
+            "name": "character-set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Size": {
+            "name": "File Size",
+            "displayName": "File Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "mime-type": {
+            "name": "mime-type",
+            "displayName": "Mime Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "generate-ff-custom-text": {
+            "name": "generate-ff-custom-text",
+            "displayName": "Custom Text",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Batch Size": {
+            "name": "Batch Size",
+            "displayName": "Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Unique FlowFiles": {
+            "name": "Unique FlowFiles",
+            "displayName": "Unique FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Data Format": {
+            "name": "Data Format",
+            "displayName": "Data Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "60 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "6f332262-57b2-3170-90fb-53f3cb29b52b",
+        "instanceIdentifier": "105a0c48-01a2-1000-0ef3-04e36f88dbd0",
+        "name": "Capture opensky batch metrics",
+        "comments": "",
+        "position": {
+          "x": 950.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "bytes": "${fileSize}",
+          "source": "opensky",
+          "Stateful Variables Initial Value": null,
+          "status": "ok"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "bytes": {
+            "name": "bytes",
+            "displayName": "bytes",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "source": {
+            "name": "source",
+            "displayName": "source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "status": {
+            "name": "status",
+            "displayName": "status",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "9b494c8e-9091-3cfe-af0c-1793d3417985",
+        "instanceIdentifier": "0fe4adc3-01a2-1000-a472-e3a6faae6333",
+        "name": "Normalize OpenSky state arrays",
+        "comments": "",
+        "position": {
+          "x": 1120.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.jolt.JoltTransformJSON",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-jolt-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "JSON Source": "FLOW_FILE",
+          "Jolt Transform": "jolt-transform-chain",
+          "JSON Source Attribute": null,
+          "Max String Length": "20 MB",
+          "Transform Cache Size": "1",
+          "Custom Transformation Class Name": null,
+          "Custom Module Directory": null,
+          "Pretty Print": "false",
+          "Jolt Specification": "[\n  {\n    \"operation\": \"shift\",\n    \"spec\": {\n      \"states\": {\n        \"*\": {\n          \"0\": \"[&1].icao24\",\n          \"1\": \"[&1].callsign\",\n          \"2\": \"[&1].origin_country\",\n          \"3\": \"[&1].time_position\",\n          \"4\": \"[&1].last_contact_epoch\",\n          \"5\": \"[&1].longitude\",\n          \"6\": \"[&1].latitude\",\n          \"7\": \"[&1].baro_altitude\",\n          \"8\": \"[&1].on_ground\",\n          \"9\": \"[&1].velocity\",\n          \"10\": \"[&1].true_track\",\n          \"11\": \"[&1].vertical_rate\",\n          \"13\": \"[&1].geo_altitude\",\n          \"14\": \"[&1].squawk\"\n        }\n      }\n    }\n  },\n  {\n    \"operation\": \"default\",\n    \"spec\": {\n      \"*\": {\n        \"continent\": \"Unknown\"\n      }\n    }\n  }\n]\n"
+        },
+        "propertyDescriptors": {
+          "JSON Source": {
+            "name": "JSON Source",
+            "displayName": "JSON Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Jolt Transform": {
+            "name": "Jolt Transform",
+            "displayName": "Jolt Transform",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "JSON Source Attribute": {
+            "name": "JSON Source Attribute",
+            "displayName": "JSON Source Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Transform Cache Size": {
+            "name": "Transform Cache Size",
+            "displayName": "Transform Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Custom Transformation Class Name": {
+            "name": "Custom Transformation Class Name",
+            "displayName": "Custom Transformation Class Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Custom Module Directory": {
+            "name": "Custom Module Directory",
+            "displayName": "Custom Module Directory",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false,
+            "resourceDefinition": {
+              "cardinality": "MULTIPLE",
+              "resourceTypes": [
+                "DIRECTORY",
+                "FILE"
+              ]
+            }
+          },
+          "Pretty Print": {
+            "name": "Pretty Print",
+            "displayName": "Pretty Print",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Jolt Specification": {
+            "name": "Jolt Specification",
+            "displayName": "Jolt Specification",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false,
+            "resourceDefinition": {
+              "cardinality": "SINGLE",
+              "resourceTypes": [
+                "TEXT",
+                "FILE"
+              ]
+            }
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "323a3b0e-000e-3786-a042-e1945c4911cb",
+        "instanceIdentifier": "105a0c7f-01a2-1000-04e7-48bbc3d15055",
+        "name": "Read opensky metric count",
+        "comments": "",
+        "position": {
+          "x": 1350.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "Max String Length": "20 MB",
+          "records": "$[0].records",
+          "Return Type": "scalar",
+          "Null Value Representation": "empty string",
+          "Path Not Found Behavior": "ignore"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "records": {
+            "name": "records",
+            "displayName": "records",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "1075767a-9398-3ef0-a8eb-49f50e927d77",
+        "instanceIdentifier": "1019717b-01a2-1000-7e33-4aeffa09ad7f",
+        "name": "Fetch OpenSky live states",
+        "comments": "",
+        "position": {
+          "x": 680.0,
+          "y": 400.0
+        },
+        "type": "org.apache.nifi.processors.standard.InvokeHTTP",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Request Content-Encoding": "DISABLED",
+          "proxy-configuration-service": null,
+          "Request Multipart Form-Data Filename Enabled": "true",
+          "Request Chunked Transfer-Encoding Enabled": "false",
+          "Response Header Request Attributes Prefix": "header.",
+          "HTTP/2 Disabled": "False",
+          "Connection Timeout": "10 secs",
+          "Response Cookie Strategy": "DISABLED",
+          "Socket Read Timeout": "60 secs",
+          "Socket Idle Connections": "5",
+          "Request Body Enabled": "true",
+          "OAuth2 Access Token Refresh Strategy": "ON_TOKEN_EXPIRATION",
+          "HTTP URL": "${opensky.base.url}/states/all",
+          "Request OAuth2 Access Token Provider": "697cd539-e1cb-391a-9716-cba2f512e193",
+          "Socket Idle Timeout": "5 mins",
+          "Response Redirects Enabled": "True",
+          "Socket Write Timeout": "15 secs",
+          "Request Header Attributes Pattern": null,
+          "Response FlowFile Naming Strategy": "RANDOM",
+          "Response Cache Enabled": "false",
+          "Request Date Header Enabled": "True",
+          "Request Failure Penalization Enabled": "false",
+          "Response Body Attribute Size": "256",
+          "SSL Context Service": null,
+          "Response Generation Required": "false",
+          "Request User-Agent": null,
+          "Response Header Request Attributes Enabled": "true",
+          "HTTP Method": "GET",
+          "Request Username": null,
+          "Request Content-Type": "${mime.type}",
+          "Response Body Attribute Name": null,
+          "Request Digest Authentication Enabled": "false",
+          "Request Multipart Form-Data Name": null,
+          "Response Cache Size": "10MB",
+          "Response Body Ignored": "false"
+        },
+        "propertyDescriptors": {
+          "Request Content-Encoding": {
+            "name": "Request Content-Encoding",
+            "displayName": "Request Content-Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Filename Enabled": {
+            "name": "Request Multipart Form-Data Filename Enabled",
+            "displayName": "Request Multipart Form-Data Filename Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Chunked Transfer-Encoding Enabled": {
+            "name": "Request Chunked Transfer-Encoding Enabled",
+            "displayName": "Request Chunked Transfer-Encoding Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Prefix": {
+            "name": "Response Header Request Attributes Prefix",
+            "displayName": "Response Header Request Attributes Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP/2 Disabled": {
+            "name": "HTTP/2 Disabled",
+            "displayName": "HTTP/2 Disabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Connection Timeout": {
+            "name": "Connection Timeout",
+            "displayName": "Connection Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cookie Strategy": {
+            "name": "Response Cookie Strategy",
+            "displayName": "Response Cookie Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Password": {
+            "name": "Request Password",
+            "displayName": "Request Password",
+            "identifiesControllerService": false,
+            "sensitive": true,
+            "dynamic": false
+          },
+          "Socket Read Timeout": {
+            "name": "Socket Read Timeout",
+            "displayName": "Socket Read Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Connections": {
+            "name": "Socket Idle Connections",
+            "displayName": "Socket Idle Connections",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Body Enabled": {
+            "name": "Request Body Enabled",
+            "displayName": "Request Body Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "OAuth2 Access Token Refresh Strategy": {
+            "name": "OAuth2 Access Token Refresh Strategy",
+            "displayName": "OAuth2 Access Token Refresh Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP URL": {
+            "name": "HTTP URL",
+            "displayName": "HTTP URL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request OAuth2 Access Token Provider": {
+            "name": "Request OAuth2 Access Token Provider",
+            "displayName": "Request OAuth2 Access Token Provider",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Timeout": {
+            "name": "Socket Idle Timeout",
+            "displayName": "Socket Idle Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Redirects Enabled": {
+            "name": "Response Redirects Enabled",
+            "displayName": "Response Redirects Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Write Timeout": {
+            "name": "Socket Write Timeout",
+            "displayName": "Socket Write Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Header Attributes Pattern": {
+            "name": "Request Header Attributes Pattern",
+            "displayName": "Request Header Attributes Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response FlowFile Naming Strategy": {
+            "name": "Response FlowFile Naming Strategy",
+            "displayName": "Response FlowFile Naming Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Enabled": {
+            "name": "Response Cache Enabled",
+            "displayName": "Response Cache Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Date Header Enabled": {
+            "name": "Request Date Header Enabled",
+            "displayName": "Request Date Header Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Failure Penalization Enabled": {
+            "name": "Request Failure Penalization Enabled",
+            "displayName": "Request Failure Penalization Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Size": {
+            "name": "Response Body Attribute Size",
+            "displayName": "Response Body Attribute Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "SSL Context Service": {
+            "name": "SSL Context Service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Generation Required": {
+            "name": "Response Generation Required",
+            "displayName": "Response Generation Required",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request User-Agent": {
+            "name": "Request User-Agent",
+            "displayName": "Request User-Agent",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Enabled": {
+            "name": "Response Header Request Attributes Enabled",
+            "displayName": "Response Header Request Attributes Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP Method": {
+            "name": "HTTP Method",
+            "displayName": "HTTP Method",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Username": {
+            "name": "Request Username",
+            "displayName": "Request Username",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Content-Type": {
+            "name": "Request Content-Type",
+            "displayName": "Request Content-Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Name": {
+            "name": "Response Body Attribute Name",
+            "displayName": "Response Body Attribute Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Digest Authentication Enabled": {
+            "name": "Request Digest Authentication Enabled",
+            "displayName": "Request Digest Authentication Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Name": {
+            "name": "Request Multipart Form-Data Name",
+            "displayName": "Request Multipart Form-Data Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Size": {
+            "name": "Response Cache Size",
+            "displayName": "Response Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Ignored": {
+            "name": "Response Body Ignored",
+            "displayName": "Response Body Ignored",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "Original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "ac5a2172-e659-32a4-9714-9c4dc0416e9f",
+        "instanceIdentifier": "101971d4-01a2-1000-9c56-4dae6bbb9b6d",
+        "name": "Retry OpenSky live request",
+        "comments": "",
+        "position": {
+          "x": 900.0,
+          "y": 560.0
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "penalize-retries": "true",
+          "maximum-retries": "3",
+          "Fail on Non-numerical Overwrite": "false",
+          "reuse-mode": "fail",
+          "retry-attribute": "flowfile.retries"
+        },
+        "propertyDescriptors": {
+          "penalize-retries": {
+            "name": "penalize-retries",
+            "displayName": "Penalize Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "maximum-retries": {
+            "name": "maximum-retries",
+            "displayName": "Maximum Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Fail on Non-numerical Overwrite": {
+            "name": "Fail on Non-numerical Overwrite",
+            "displayName": "Fail on Non-numerical Overwrite",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "reuse-mode": {
+            "name": "reuse-mode",
+            "displayName": "Reuse Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "retry-attribute": {
+            "name": "retry-attribute",
+            "displayName": "Retry Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "77eeb994-01b2-3703-bf84-61197151ec17",
+        "instanceIdentifier": "0fe4aece-01a2-1000-6863-0a649ae5c47f",
+        "name": "Retry flight database write",
+        "comments": "",
+        "position": {
+          "x": 1780.0,
+          "y": 120.0
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "penalize-retries": "true",
+          "maximum-retries": "3",
+          "Fail on Non-numerical Overwrite": "false",
+          "reuse-mode": "fail",
+          "retry-attribute": "flowfile.retries"
+        },
+        "propertyDescriptors": {
+          "penalize-retries": {
+            "name": "penalize-retries",
+            "displayName": "Penalize Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "maximum-retries": {
+            "name": "maximum-retries",
+            "displayName": "Maximum Retries",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Fail on Non-numerical Overwrite": {
+            "name": "Fail on Non-numerical Overwrite",
+            "displayName": "Fail on Non-numerical Overwrite",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "reuse-mode": {
+            "name": "reuse-mode",
+            "displayName": "Reuse Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "retry-attribute": {
+            "name": "retry-attribute",
+            "displayName": "Retry Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "7912a3fd-b90e-39b8-9a31-e1f9820f6055",
+        "instanceIdentifier": "105b1f8e-01a2-1000-44c1-7fe5d4a8c42f",
+        "name": "Aggregate 10-Ingest-OpenSky for gold",
+        "comments": "",
+        "position": {
+          "x": 1200.0,
+          "y": 900.0
+        },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "continent_summary": "SELECT continent, COUNT(*) AS flights, AVG(velocity_ms) AS avg_velocity_ms FROM FLOWFILE GROUP BY continent",
+          "dbf-default-precision": "10",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "include-zero-record-flowfiles": "true",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "continent_summary": {
+            "name": "continent_summary",
+            "displayName": "continent_summary",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "55fac09c-8189-35cf-9108-5721082afefb",
+        "instanceIdentifier": "1034afc2-01a2-1000-a9a2-aafcdf45cfa5",
+        "name": "Enrich aircraft continent",
+        "comments": "",
+        "position": {
+          "x": 1150.0,
+          "y": 800.0
+        },
+        "type": "org.apache.nifi.processors.standard.LookupRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "result-contents": "insert-entire-record",
+          "country": "/origin_country",
+          "routing-strategy": "route-to-success",
+          "Root Record Path": null,
+          "record-path-lookup-miss-result-cache-size": "0",
+          "result-record-path": "/continent",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "lookup-service": "63d366b1-80f3-3d05-8750-4ebb5bfe436a",
+          "record-update-strategy": "use-property",
+          "key": "/origin_country"
+        },
+        "propertyDescriptors": {
+          "result-contents": {
+            "name": "result-contents",
+            "displayName": "Record Result Contents",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "country": {
+            "name": "country",
+            "displayName": "country",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "routing-strategy": {
+            "name": "routing-strategy",
+            "displayName": "Routing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Root Record Path": {
+            "name": "Root Record Path",
+            "displayName": "Root Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-path-lookup-miss-result-cache-size": {
+            "name": "record-path-lookup-miss-result-cache-size",
+            "displayName": "Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "result-record-path": {
+            "name": "result-record-path",
+            "displayName": "Result RecordPath",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "lookup-service": {
+            "name": "lookup-service",
+            "displayName": "Lookup Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-update-strategy": {
+            "name": "record-update-strategy",
+            "displayName": "Record Update Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "key": {
+            "name": "key",
+            "displayName": "key",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "b43e73e6-3799-3cbb-beea-42dfa3fa8e43",
+        "instanceIdentifier": "1017bd98-01a2-1000-08ce-623cde087b4c",
+        "name": "Archive opensky raw response to ADLS",
+        "comments": "",
+        "position": {
+          "x": 1200.0,
+          "y": 650.0
+        },
+        "type": "org.apache.nifi.processors.azure.storage.PutAzureDataLakeStorage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-azure-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Base Temporary Path": "",
+          "Writing Strategy": "SIMPLE_WRITE",
+          "proxy-configuration-service": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Filesystem Name": "bronze",
+          "File Name": "${filename}",
+          "File Resource Service": null,
+          "ADLS Credentials": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+          "Directory Name": "${path}",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Base Temporary Path": {
+            "name": "Base Temporary Path",
+            "displayName": "Base Temporary Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Writing Strategy": {
+            "name": "Writing Strategy",
+            "displayName": "Writing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Filesystem Name": {
+            "name": "Filesystem Name",
+            "displayName": "Filesystem Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Name": {
+            "name": "File Name",
+            "displayName": "File Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ADLS Credentials": {
+            "name": "ADLS Credentials",
+            "displayName": "ADLS Credentials",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory Name": {
+            "name": "Directory Name",
+            "displayName": "Directory Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "55d115ef-800b-3ece-8bc1-8e1ea9a7bc38",
+        "instanceIdentifier": "0fe4ac89-01a2-1000-8da6-94a21bc41492",
+        "name": "Set OpenSky source URL",
+        "comments": "",
+        "position": {
+          "x": 220.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "Stateful Variables Initial Value": null,
+          "opensky.base.url": "#{opensky.base.url}"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "opensky.base.url": {
+            "name": "opensky.base.url",
+            "displayName": "opensky.base.url",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "703be035-c59d-3548-94d8-b29ef4300917",
+        "instanceIdentifier": "1017bd7c-01a2-1000-96da-fa081aeb20e4",
+        "name": "Gzip opensky raw response",
+        "comments": "",
+        "position": {
+          "x": 980.0,
+          "y": 650.0
+        },
+        "type": "org.apache.nifi.processors.standard.CompressContent",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Compression Format": "gzip",
+          "Mode": "compress",
+          "Compression Level": "5",
+          "Update Filename": "true"
+        },
+        "propertyDescriptors": {
+          "Compression Format": {
+            "name": "Compression Format",
+            "displayName": "Compression Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Mode": {
+            "name": "Mode",
+            "displayName": "Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Compression Level": {
+            "name": "Compression Level",
+            "displayName": "Compression Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Update Filename": {
+            "name": "Update Filename",
+            "displayName": "Update Filename",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "51354f7a-e7a2-3032-939b-fdcef34379ba",
+        "instanceIdentifier": "0fe4aea7-01a2-1000-d6c9-3da370c8ec77",
+        "name": "Upsert latest flights",
+        "comments": "",
+        "position": {
+          "x": 1560.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.standard.PutDatabaseRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "put-db-record-allow-multiple-statements": "false",
+          "put-db-record-schema-name": null,
+          "put-db-record-field-containing-sql": null,
+          "put-db-record-unmatched-column-behavior": "Fail on Unmatched Columns",
+          "Delete Keys": null,
+          "put-db-record-catalog-name": null,
+          "put-db-record-statement-type": "UPSERT",
+          "put-db-record-update-keys": "icao24",
+          "put-db-record-quoted-identifiers": "false",
+          "put-db-record-unmatched-field-behavior": "Ignore Unmatched Fields",
+          "put-db-record-max-batch-size": "1000",
+          "Database Dialect Service": "ca198f92-322f-398c-8260-a51e6a441c3b",
+          "Data Record Path": null,
+          "database-session-autocommit": "false",
+          "table-schema-cache-size": "100",
+          "put-db-record-quoted-table-identifiers": "false",
+          "Statement Type Record Path": null,
+          "Column Name Translation Pattern": null,
+          "put-db-record-translate-field-names": "false",
+          "put-db-record-dcbp-service": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+          "put-db-record-query-timeout": "0 seconds",
+          "Column Name Translation Strategy": "REMOVE_UNDERSCORE",
+          "rollback-on-failure": "false",
+          "put-db-record-binary-format": "UTF-8",
+          "db-type": "PostgreSQL",
+          "put-db-record-table-name": "flights_latest",
+          "put-db-record-record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209"
+        },
+        "propertyDescriptors": {
+          "put-db-record-allow-multiple-statements": {
+            "name": "put-db-record-allow-multiple-statements",
+            "displayName": "Allow Multiple SQL Statements",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-schema-name": {
+            "name": "put-db-record-schema-name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-field-containing-sql": {
+            "name": "put-db-record-field-containing-sql",
+            "displayName": "Field Containing SQL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-column-behavior": {
+            "name": "put-db-record-unmatched-column-behavior",
+            "displayName": "Unmatched Column Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Delete Keys": {
+            "name": "Delete Keys",
+            "displayName": "Delete Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-catalog-name": {
+            "name": "put-db-record-catalog-name",
+            "displayName": "Database Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-statement-type": {
+            "name": "put-db-record-statement-type",
+            "displayName": "Statement Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-update-keys": {
+            "name": "put-db-record-update-keys",
+            "displayName": "Update Keys",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-identifiers": {
+            "name": "put-db-record-quoted-identifiers",
+            "displayName": "Quote Column Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-unmatched-field-behavior": {
+            "name": "put-db-record-unmatched-field-behavior",
+            "displayName": "Unmatched Field Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-max-batch-size": {
+            "name": "put-db-record-max-batch-size",
+            "displayName": "Maximum Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Database Dialect Service": {
+            "name": "Database Dialect Service",
+            "displayName": "Database Dialect Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Data Record Path": {
+            "name": "Data Record Path",
+            "displayName": "Data Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "database-session-autocommit": {
+            "name": "database-session-autocommit",
+            "displayName": "Database Session AutoCommit",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "table-schema-cache-size": {
+            "name": "table-schema-cache-size",
+            "displayName": "Table Schema Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-quoted-table-identifiers": {
+            "name": "put-db-record-quoted-table-identifiers",
+            "displayName": "Quote Table Identifiers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Statement Type Record Path": {
+            "name": "Statement Type Record Path",
+            "displayName": "Statement Type Record Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Pattern": {
+            "name": "Column Name Translation Pattern",
+            "displayName": "Column Name Translation Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-translate-field-names": {
+            "name": "put-db-record-translate-field-names",
+            "displayName": "Translate Field Names",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-dcbp-service": {
+            "name": "put-db-record-dcbp-service",
+            "displayName": "Database Connection Pooling Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-query-timeout": {
+            "name": "put-db-record-query-timeout",
+            "displayName": "Max Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Column Name Translation Strategy": {
+            "name": "Column Name Translation Strategy",
+            "displayName": "Column Name Translation Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "rollback-on-failure": {
+            "name": "rollback-on-failure",
+            "displayName": "Rollback On Failure",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-binary-format": {
+            "name": "put-db-record-binary-format",
+            "displayName": "Binary String Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "db-type": {
+            "name": "db-type",
+            "displayName": "Database Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-table-name": {
+            "name": "put-db-record-table-name",
+            "displayName": "Table Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "put-db-record-record-reader": {
+            "name": "put-db-record-record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "d55a046c-98d4-3832-88de-0fe6624a09b7",
+        "instanceIdentifier": "0fe4ad55-01a2-1000-ddd9-7e04d2f27119",
+        "name": "Fetch OpenSky replay states",
+        "comments": "",
+        "position": {
+          "x": 680.0,
+          "y": -100.0
+        },
+        "type": "org.apache.nifi.processors.standard.InvokeHTTP",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Request Content-Encoding": "DISABLED",
+          "proxy-configuration-service": null,
+          "Request Multipart Form-Data Filename Enabled": "true",
+          "Request Chunked Transfer-Encoding Enabled": "false",
+          "Response Header Request Attributes Prefix": null,
+          "HTTP/2 Disabled": "False",
+          "Connection Timeout": "10 secs",
+          "Response Cookie Strategy": "DISABLED",
+          "Socket Read Timeout": "60 secs",
+          "Socket Idle Connections": "5",
+          "Request Body Enabled": "true",
+          "OAuth2 Access Token Refresh Strategy": "ON_TOKEN_EXPIRATION",
+          "HTTP URL": "${opensky.base.url}/states/all",
+          "Request OAuth2 Access Token Provider": null,
+          "Socket Idle Timeout": "5 mins",
+          "Response Redirects Enabled": "True",
+          "Socket Write Timeout": "15 secs",
+          "Request Header Attributes Pattern": null,
+          "Response FlowFile Naming Strategy": "RANDOM",
+          "Response Cache Enabled": "false",
+          "Request Date Header Enabled": "True",
+          "Request Failure Penalization Enabled": "false",
+          "Response Body Attribute Size": "256",
+          "SSL Context Service": null,
+          "Response Generation Required": "false",
+          "Request User-Agent": null,
+          "Response Header Request Attributes Enabled": "false",
+          "HTTP Method": "GET",
+          "Request Username": null,
+          "Request Content-Type": "${mime.type}",
+          "Response Body Attribute Name": null,
+          "Request Digest Authentication Enabled": "false",
+          "Request Multipart Form-Data Name": null,
+          "Response Cache Size": "10MB",
+          "Response Body Ignored": "false"
+        },
+        "propertyDescriptors": {
+          "Request Content-Encoding": {
+            "name": "Request Content-Encoding",
+            "displayName": "Request Content-Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Filename Enabled": {
+            "name": "Request Multipart Form-Data Filename Enabled",
+            "displayName": "Request Multipart Form-Data Filename Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Chunked Transfer-Encoding Enabled": {
+            "name": "Request Chunked Transfer-Encoding Enabled",
+            "displayName": "Request Chunked Transfer-Encoding Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Prefix": {
+            "name": "Response Header Request Attributes Prefix",
+            "displayName": "Response Header Request Attributes Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP/2 Disabled": {
+            "name": "HTTP/2 Disabled",
+            "displayName": "HTTP/2 Disabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Connection Timeout": {
+            "name": "Connection Timeout",
+            "displayName": "Connection Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cookie Strategy": {
+            "name": "Response Cookie Strategy",
+            "displayName": "Response Cookie Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Password": {
+            "name": "Request Password",
+            "displayName": "Request Password",
+            "identifiesControllerService": false,
+            "sensitive": true,
+            "dynamic": false
+          },
+          "Socket Read Timeout": {
+            "name": "Socket Read Timeout",
+            "displayName": "Socket Read Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Connections": {
+            "name": "Socket Idle Connections",
+            "displayName": "Socket Idle Connections",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Body Enabled": {
+            "name": "Request Body Enabled",
+            "displayName": "Request Body Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "OAuth2 Access Token Refresh Strategy": {
+            "name": "OAuth2 Access Token Refresh Strategy",
+            "displayName": "OAuth2 Access Token Refresh Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP URL": {
+            "name": "HTTP URL",
+            "displayName": "HTTP URL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request OAuth2 Access Token Provider": {
+            "name": "Request OAuth2 Access Token Provider",
+            "displayName": "Request OAuth2 Access Token Provider",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Timeout": {
+            "name": "Socket Idle Timeout",
+            "displayName": "Socket Idle Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Redirects Enabled": {
+            "name": "Response Redirects Enabled",
+            "displayName": "Response Redirects Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Write Timeout": {
+            "name": "Socket Write Timeout",
+            "displayName": "Socket Write Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Header Attributes Pattern": {
+            "name": "Request Header Attributes Pattern",
+            "displayName": "Request Header Attributes Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response FlowFile Naming Strategy": {
+            "name": "Response FlowFile Naming Strategy",
+            "displayName": "Response FlowFile Naming Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Enabled": {
+            "name": "Response Cache Enabled",
+            "displayName": "Response Cache Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Date Header Enabled": {
+            "name": "Request Date Header Enabled",
+            "displayName": "Request Date Header Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Failure Penalization Enabled": {
+            "name": "Request Failure Penalization Enabled",
+            "displayName": "Request Failure Penalization Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Size": {
+            "name": "Response Body Attribute Size",
+            "displayName": "Response Body Attribute Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "SSL Context Service": {
+            "name": "SSL Context Service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Generation Required": {
+            "name": "Response Generation Required",
+            "displayName": "Response Generation Required",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request User-Agent": {
+            "name": "Request User-Agent",
+            "displayName": "Request User-Agent",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Enabled": {
+            "name": "Response Header Request Attributes Enabled",
+            "displayName": "Response Header Request Attributes Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP Method": {
+            "name": "HTTP Method",
+            "displayName": "HTTP Method",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Username": {
+            "name": "Request Username",
+            "displayName": "Request Username",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Content-Type": {
+            "name": "Request Content-Type",
+            "displayName": "Request Content-Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Name": {
+            "name": "Response Body Attribute Name",
+            "displayName": "Response Body Attribute Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Digest Authentication Enabled": {
+            "name": "Request Digest Authentication Enabled",
+            "displayName": "Request Digest Authentication Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Name": {
+            "name": "Request Multipart Form-Data Name",
+            "displayName": "Request Multipart Form-Data Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Size": {
+            "name": "Response Cache Size",
+            "displayName": "Response Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Ignored": {
+            "name": "Response Body Ignored",
+            "displayName": "Response Body Ignored",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "Original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "6fc8de34-c38e-3c39-868d-5ac3205f2cf5",
+        "instanceIdentifier": "105a0c64-01a2-1000-a1ee-b45497aea257",
+        "name": "Count opensky source records",
+        "comments": "",
+        "position": {
+          "x": 1150.0,
+          "y": 760.0
+        },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "dbf-default-precision": "10",
+          "record-writer": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+          "record-reader": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+          "include-zero-record-flowfiles": "true",
+          "metrics": "SELECT COUNT(*) AS records FROM FLOWFILE",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "metrics": {
+            "name": "metrics",
+            "displayName": "metrics",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "8feb18a7-1020-3fae-b629-b4c7aecd9b9b",
+        "instanceIdentifier": "10543650-01a2-1000-d1ad-8206eb6b5c32",
+        "name": "Write 10-Ingest-OpenSky silver Parquet to ADLS",
+        "comments": "",
+        "position": {
+          "x": 1250.0,
+          "y": 570.0
+        },
+        "type": "org.apache.nifi.processors.azure.storage.PutAzureDataLakeStorage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-azure-nar",
+          "version": "2.6.0"
+        },
+        "properties": {
+          "Base Temporary Path": "",
+          "Writing Strategy": "SIMPLE_WRITE",
+          "proxy-configuration-service": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Filesystem Name": "silver",
+          "File Name": "${UUID()}.parquet",
+          "File Resource Service": null,
+          "ADLS Credentials": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+          "Directory Name": "opensky/dt=${now():format('yyyy-MM-dd','UTC')}/hour=${now():format('HH','UTC')}",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Base Temporary Path": {
+            "name": "Base Temporary Path",
+            "displayName": "Base Temporary Path",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Writing Strategy": {
+            "name": "Writing Strategy",
+            "displayName": "Writing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "proxy-configuration-service": {
+            "name": "proxy-configuration-service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Filesystem Name": {
+            "name": "Filesystem Name",
+            "displayName": "Filesystem Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Name": {
+            "name": "File Name",
+            "displayName": "File Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ADLS Credentials": {
+            "name": "ADLS Credentials",
+            "displayName": "ADLS Credentials",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory Name": {
+            "name": "Directory Name",
+            "displayName": "Directory Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [
+      {
+        "identifier": "bde61e6b-cd90-3a03-a52d-183537c7defb",
+        "instanceIdentifier": "10197211-01a2-1000-b245-3c85e39729cd",
+        "name": "Live HTTP Failure",
+        "source": {
+          "id": "1075767a-9398-3ef0-a8eb-49f50e927d77",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky live states",
+          "comments": "",
+          "instanceIdentifier": "1019717b-01a2-1000-7e33-4aeffa09ad7f"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "6ef3d596-8c31-395b-bc27-a0b770c69197",
+        "instanceIdentifier": "0fe4af84-01a2-1000-ea44-dc9b92d07db2",
+        "name": "Flight records",
+        "source": {
+          "id": "84fe5e40-c306-3e81-a8dc-461e82d0ec3e",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Shape flight records",
+          "comments": "",
+          "instanceIdentifier": "0fe4ae86-01a2-1000-908d-c4311ec6237f"
+        },
+        "destination": {
+          "id": "51354f7a-e7a2-3032-939b-fdcef34379ba",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Upsert latest flights",
+          "comments": "",
+          "instanceIdentifier": "0fe4aea7-01a2-1000-d6c9-3da370c8ec77"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "flights"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "c5cdfe92-9558-32cc-afb5-a707e4c09f41",
+        "instanceIdentifier": "105a0cf2-01a2-1000-d6c8-44c29b4accf4",
+        "source": {
+          "id": "51354f7a-e7a2-3032-939b-fdcef34379ba",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Upsert latest flights",
+          "comments": "",
+          "instanceIdentifier": "0fe4aea7-01a2-1000-d6c9-3da370c8ec77"
+        },
+        "destination": {
+          "id": "6f332262-57b2-3170-90fb-53f3cb29b52b",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Capture opensky batch metrics",
+          "comments": "",
+          "instanceIdentifier": "105a0c48-01a2-1000-0ef3-04e36f88dbd0"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "4e15b860-fa98-3eab-b722-77dbafa299fc",
+        "instanceIdentifier": "0fe4af1a-01a2-1000-2d50-d2a23f5ab49e",
+        "name": "Hold live source",
+        "source": {
+          "id": "819a4262-0812-3ff2-b7be-f2e1a7895b5d",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Select replay or live",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad21-01a2-1000-4f13-ee4aebf1f2de"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "113f0eef-9b59-3480-8064-b8d065870a53",
+        "instanceIdentifier": "10543692-01a2-1000-19e1-c0c9977a795a",
+        "source": {
+          "id": "3b415f5c-81d4-328c-9764-44ed80682d3e",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Convert 10-Ingest-OpenSky records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "1054362f-01a2-1000-e8d1-0e0b16c2e5d7"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "bb6d7df4-ffd1-364c-92d1-901d4e8b986c",
+        "instanceIdentifier": "105a0d38-01a2-1000-4eba-058f12052dc0",
+        "source": {
+          "id": "323a3b0e-000e-3786-a042-e1945c4911cb",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Read opensky metric count",
+          "comments": "",
+          "instanceIdentifier": "105a0c7f-01a2-1000-04e7-48bbc3d15055"
+        },
+        "destination": {
+          "id": "a928cfcc-d2bc-3258-8350-f4f17fe76bf2",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Serialize opensky pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0c9d-01a2-1000-b864-f1e3c3d9c85d"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "matched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "ed1a67a5-b500-316b-aac0-5a72a2b5cc49",
+        "instanceIdentifier": "10197208-01a2-1000-c05e-443cdb33b3d6",
+        "name": "Live HTTP retry",
+        "source": {
+          "id": "1075767a-9398-3ef0-a8eb-49f50e927d77",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky live states",
+          "comments": "",
+          "instanceIdentifier": "1019717b-01a2-1000-7e33-4aeffa09ad7f"
+        },
+        "destination": {
+          "id": "ac5a2172-e659-32a4-9714-9c4dc0416e9f",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry OpenSky live request",
+          "comments": "",
+          "instanceIdentifier": "101971d4-01a2-1000-9c56-4dae6bbb9b6d"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "9d0abe60-9f9c-3d5f-acae-1462324c40d9",
+        "instanceIdentifier": "105a0d17-01a2-1000-467d-c9836c651d92",
+        "source": {
+          "id": "6fc8de34-c38e-3c39-868d-5ac3205f2cf5",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Count opensky source records",
+          "comments": "",
+          "instanceIdentifier": "105a0c64-01a2-1000-a1ee-b45497aea257"
+        },
+        "destination": {
+          "id": "323a3b0e-000e-3786-a042-e1945c4911cb",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Read opensky metric count",
+          "comments": "",
+          "instanceIdentifier": "105a0c7f-01a2-1000-04e7-48bbc3d15055"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "metrics"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "7db4932a-4de3-30e3-ab83-926920ddc0eb",
+        "instanceIdentifier": "105b1ff3-01a2-1000-bb8a-d83dbc0bbd50",
+        "source": {
+          "id": "7912a3fd-b90e-39b8-9a31-e1f9820f6055",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Aggregate 10-Ingest-OpenSky for gold",
+          "comments": "",
+          "instanceIdentifier": "105b1f8e-01a2-1000-44c1-7fe5d4a8c42f"
+        },
+        "destination": {
+          "id": "3648af11-15a3-3253-9306-b1c4e69ed3ff",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Convert 10-Ingest-OpenSky gold aggregate to Parquet",
+          "comments": "",
+          "instanceIdentifier": "105b1fae-01a2-1000-0594-f09196e4f25d"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "continent_summary"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "42466b6b-1c6f-3db8-85e8-668c47263eea",
+        "instanceIdentifier": "105436a3-01a2-1000-2254-150f03a8bc53",
+        "source": {
+          "id": "8feb18a7-1020-3fae-b629-b4c7aecd9b9b",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Write 10-Ingest-OpenSky silver Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "10543650-01a2-1000-d1ad-8206eb6b5c32"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "c586a1dd-8d64-3328-9d0e-ea9d22d88d8a",
+        "instanceIdentifier": "1017bdb6-01a2-1000-5b58-94f8a50260d3",
+        "name": "opensky raw response fork",
+        "source": {
+          "id": "d55a046c-98d4-3832-88de-0fe6624a09b7",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky replay states",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad55-01a2-1000-ddd9-7e04d2f27119"
+        },
+        "destination": {
+          "id": "c48de4b6-a445-3b77-8ba9-22fbbeca434f",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Prepare opensky bronze path",
+          "comments": "",
+          "instanceIdentifier": "1017bd53-01a2-1000-ec64-63a8632aae2f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Response"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "fff6d4f8-0a0b-356e-ab95-0470e17f6291",
+        "instanceIdentifier": "101971fe-01a2-1000-7e6f-258a9f9bccd7",
+        "name": "Live state response",
+        "source": {
+          "id": "1075767a-9398-3ef0-a8eb-49f50e927d77",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky live states",
+          "comments": "",
+          "instanceIdentifier": "1019717b-01a2-1000-7e33-4aeffa09ad7f"
+        },
+        "destination": {
+          "id": "9b494c8e-9091-3cfe-af0c-1793d3417985",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Normalize OpenSky state arrays",
+          "comments": "",
+          "instanceIdentifier": "0fe4adc3-01a2-1000-a472-e3a6faae6333"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Response"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "d66daa07-0a84-35d1-a8dd-ee36058e8ae1",
+        "instanceIdentifier": "105b2025-01a2-1000-8517-b12e0ac444b7",
+        "source": {
+          "id": "fe40aa27-edcd-3987-a650-608dbbdf928a",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Write 10-Ingest-OpenSky gold Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "105b1fc9-01a2-1000-9f59-a2179a8dd7ed"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "feeba443-1055-3ce0-8f65-fad52ef972d4",
+        "instanceIdentifier": "0fe4afa2-01a2-1000-3a21-75c009ab8207",
+        "name": "Database errors",
+        "source": {
+          "id": "51354f7a-e7a2-3032-939b-fdcef34379ba",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Upsert latest flights",
+          "comments": "",
+          "instanceIdentifier": "0fe4aea7-01a2-1000-d6c9-3da370c8ec77"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "1d5300ac-c918-3ccd-b82a-a5bbe99b9523",
+        "instanceIdentifier": "0fe4af59-01a2-1000-69d2-9d25ff61a99e",
+        "name": "Retry failure",
+        "source": {
+          "id": "9caae302-b125-3fe0-a737-799d99072707",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry OpenSky request",
+          "comments": "",
+          "instanceIdentifier": "0fe4ada2-01a2-1000-78ea-ce95184857f4"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "14c0cc5b-8be3-36e8-b2c5-340eec449244",
+        "instanceIdentifier": "105a0d55-01a2-1000-b743-cb99320b8386",
+        "source": {
+          "id": "a928cfcc-d2bc-3258-8350-f4f17fe76bf2",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Serialize opensky pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0c9d-01a2-1000-b864-f1e3c3d9c85d"
+        },
+        "destination": {
+          "id": "d78b5888-5c01-3323-967b-6497a2995507",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Store opensky pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0cb8-01a2-1000-661b-3b884fbc38fb"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "b6f99053-161c-3312-a81f-043a1092e79e",
+        "instanceIdentifier": "1017bdc2-01a2-1000-ff20-134d5ff88789",
+        "name": "opensky archive metadata",
+        "source": {
+          "id": "c48de4b6-a445-3b77-8ba9-22fbbeca434f",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Prepare opensky bronze path",
+          "comments": "",
+          "instanceIdentifier": "1017bd53-01a2-1000-ec64-63a8632aae2f"
+        },
+        "destination": {
+          "id": "703be035-c59d-3548-94d8-b29ef4300917",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Gzip opensky raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bd7c-01a2-1000-96da-fa081aeb20e4"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "ad4f00ed-136e-343e-b308-564b5fcbe2be",
+        "instanceIdentifier": "105b2018-01a2-1000-a784-5c212deb3661",
+        "source": {
+          "id": "3648af11-15a3-3253-9306-b1c4e69ed3ff",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Convert 10-Ingest-OpenSky gold aggregate to Parquet",
+          "comments": "",
+          "instanceIdentifier": "105b1fae-01a2-1000-0594-f09196e4f25d"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "ab1b6423-adc5-3ad3-b0af-ce53e913cc13",
+        "instanceIdentifier": "0fe4af10-01a2-1000-07fb-7684858cc8f4",
+        "name": "Replay source",
+        "source": {
+          "id": "819a4262-0812-3ff2-b7be-f2e1a7895b5d",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Select replay or live",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad21-01a2-1000-4f13-ee4aebf1f2de"
+        },
+        "destination": {
+          "id": "d55a046c-98d4-3832-88de-0fe6624a09b7",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky replay states",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad55-01a2-1000-ddd9-7e04d2f27119"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "replay"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "98b1be80-3bd0-3b67-a6fb-d505405705b8",
+        "instanceIdentifier": "10361946-01a2-1000-1601-44721ea89a4e",
+        "name": "Normalized aircraft for lookup",
+        "source": {
+          "id": "9b494c8e-9091-3cfe-af0c-1793d3417985",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Normalize OpenSky state arrays",
+          "comments": "",
+          "instanceIdentifier": "0fe4adc3-01a2-1000-a472-e3a6faae6333"
+        },
+        "destination": {
+          "id": "55fac09c-8189-35cf-9108-5721082afefb",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Enrich aircraft continent",
+          "comments": "",
+          "instanceIdentifier": "1034afc2-01a2-1000-a9a2-aafcdf45cfa5"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "abe38625-8876-31ad-a1dc-a7f203b44ac2",
+        "instanceIdentifier": "105a0d47-01a2-1000-79a2-8db937676da8",
+        "source": {
+          "id": "323a3b0e-000e-3786-a042-e1945c4911cb",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Read opensky metric count",
+          "comments": "",
+          "instanceIdentifier": "105a0c7f-01a2-1000-04e7-48bbc3d15055"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "5fea8d28-1d5f-3ba0-8e6b-703718ce07fa",
+        "instanceIdentifier": "0fe4af63-01a2-1000-dbc4-2c5583049bed",
+        "name": "Retry retries_exceeded",
+        "source": {
+          "id": "9caae302-b125-3fe0-a737-799d99072707",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry OpenSky request",
+          "comments": "",
+          "instanceIdentifier": "0fe4ada2-01a2-1000-78ea-ce95184857f4"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "b2ea7218-acd3-3e16-964c-6f66da7e102b",
+        "instanceIdentifier": "0fe4af26-01a2-1000-e37f-78816fdbaf5c",
+        "name": "Replay response",
+        "source": {
+          "id": "d55a046c-98d4-3832-88de-0fe6624a09b7",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky replay states",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad55-01a2-1000-ddd9-7e04d2f27119"
+        },
+        "destination": {
+          "id": "9b494c8e-9091-3cfe-af0c-1793d3417985",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Normalize OpenSky state arrays",
+          "comments": "",
+          "instanceIdentifier": "0fe4adc3-01a2-1000-a472-e3a6faae6333"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Response"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "4bf2dc28-7ebd-3bc7-aef4-6b5e45e98ba6",
+        "instanceIdentifier": "105a0d04-01a2-1000-57f3-57c6260e660c",
+        "source": {
+          "id": "6f332262-57b2-3170-90fb-53f3cb29b52b",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Capture opensky batch metrics",
+          "comments": "",
+          "instanceIdentifier": "105a0c48-01a2-1000-0ef3-04e36f88dbd0"
+        },
+        "destination": {
+          "id": "6fc8de34-c38e-3c39-868d-5ac3205f2cf5",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Count opensky source records",
+          "comments": "",
+          "instanceIdentifier": "105a0c64-01a2-1000-a1ee-b45497aea257"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "5f95bcc8-2a57-383f-b577-242a0c091055",
+        "instanceIdentifier": "0fe4afc2-01a2-1000-1a78-19736da10f75",
+        "name": "Database retries_exceeded",
+        "source": {
+          "id": "77eeb994-01b2-3703-bf84-61197151ec17",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry flight database write",
+          "comments": "",
+          "instanceIdentifier": "0fe4aece-01a2-1000-6863-0a649ae5c47f"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "9dd41c05-616b-38fa-bc24-0414530dfcf6",
+        "instanceIdentifier": "1017bde1-01a2-1000-f104-40e706f826b2",
+        "name": "opensky archive error",
+        "source": {
+          "id": "b43e73e6-3799-3cbb-beea-42dfa3fa8e43",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Archive opensky raw response to ADLS",
+          "comments": "",
+          "instanceIdentifier": "1017bd98-01a2-1000-08ce-623cde087b4c"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "872b5b9d-0f9a-330d-a4a1-a9aca9ada9c8",
+        "instanceIdentifier": "105a0d71-01a2-1000-ced3-2d353704fe2a",
+        "source": {
+          "id": "d78b5888-5c01-3323-967b-6497a2995507",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Store opensky pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0cb8-01a2-1000-661b-3b884fbc38fb"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure",
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "e2e92e71-9078-3e6a-9697-4d8644780be3",
+        "instanceIdentifier": "0fe4afb6-01a2-1000-d12f-7d311f313b06",
+        "name": "Database failure",
+        "source": {
+          "id": "77eeb994-01b2-3703-bf84-61197151ec17",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry flight database write",
+          "comments": "",
+          "instanceIdentifier": "0fe4aece-01a2-1000-6863-0a649ae5c47f"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "82a8fa0b-34a9-3090-b267-036858b544ee",
+        "instanceIdentifier": "1019d8fd-01a2-1000-8cad-b35a75b6fc6e",
+        "name": "OpenSky raw live response archive fork",
+        "source": {
+          "id": "1075767a-9398-3ef0-a8eb-49f50e927d77",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky live states",
+          "comments": "",
+          "instanceIdentifier": "1019717b-01a2-1000-7e33-4aeffa09ad7f"
+        },
+        "destination": {
+          "id": "c48de4b6-a445-3b77-8ba9-22fbbeca434f",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Prepare opensky bronze path",
+          "comments": "",
+          "instanceIdentifier": "1017bd53-01a2-1000-ec64-63a8632aae2f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Response"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "62c48b8c-c1e4-3dc1-b261-d6e061169f0e",
+        "instanceIdentifier": "101971f5-01a2-1000-5111-10941e0f8ea4",
+        "name": "Live endpoint",
+        "source": {
+          "id": "819a4262-0812-3ff2-b7be-f2e1a7895b5d",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Select replay or live",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad21-01a2-1000-4f13-ee4aebf1f2de"
+        },
+        "destination": {
+          "id": "1075767a-9398-3ef0-a8eb-49f50e927d77",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky live states",
+          "comments": "",
+          "instanceIdentifier": "1019717b-01a2-1000-7e33-4aeffa09ad7f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "live"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "2bdd87a0-5f5d-3215-ac39-58f0bf361110",
+        "instanceIdentifier": "10197227-01a2-1000-c07b-6c8a34941786",
+        "name": "Live HTTP retry loop",
+        "source": {
+          "id": "ac5a2172-e659-32a4-9714-9c4dc0416e9f",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry OpenSky live request",
+          "comments": "",
+          "instanceIdentifier": "101971d4-01a2-1000-9c56-4dae6bbb9b6d"
+        },
+        "destination": {
+          "id": "1075767a-9398-3ef0-a8eb-49f50e927d77",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky live states",
+          "comments": "",
+          "instanceIdentifier": "1019717b-01a2-1000-7e33-4aeffa09ad7f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "d8f9d8bc-0200-30aa-a367-f13217d3fca0",
+        "instanceIdentifier": "0fe4af4f-01a2-1000-4215-38a4e81e7bb5",
+        "name": "HTTP retry loop",
+        "source": {
+          "id": "9caae302-b125-3fe0-a737-799d99072707",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry OpenSky request",
+          "comments": "",
+          "instanceIdentifier": "0fe4ada2-01a2-1000-78ea-ce95184857f4"
+        },
+        "destination": {
+          "id": "d55a046c-98d4-3832-88de-0fe6624a09b7",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky replay states",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad55-01a2-1000-ddd9-7e04d2f27119"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "4f0a8abd-c562-36f1-8ed2-540dd7c0664b",
+        "instanceIdentifier": "1036195c-01a2-1000-167c-8a9e1fc27553",
+        "name": "Continent lookup failures",
+        "source": {
+          "id": "55fac09c-8189-35cf-9108-5721082afefb",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Enrich aircraft continent",
+          "comments": "",
+          "instanceIdentifier": "1034afc2-01a2-1000-a9a2-aafcdf45cfa5"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "8079565c-b10b-3d41-8d7a-c0e4d9a41fe3",
+        "instanceIdentifier": "1017bdcb-01a2-1000-b9a9-6c0c2728dc08",
+        "name": "opensky gzip archive",
+        "source": {
+          "id": "703be035-c59d-3548-94d8-b29ef4300917",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Gzip opensky raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bd7c-01a2-1000-96da-fa081aeb20e4"
+        },
+        "destination": {
+          "id": "b43e73e6-3799-3cbb-beea-42dfa3fa8e43",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Archive opensky raw response to ADLS",
+          "comments": "",
+          "instanceIdentifier": "1017bd98-01a2-1000-08ce-623cde087b4c"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "a41ff3ee-ff7f-3764-b207-3f3c3843a958",
+        "instanceIdentifier": "105b200b-01a2-1000-deb6-f3920922f5af",
+        "source": {
+          "id": "3648af11-15a3-3253-9306-b1c4e69ed3ff",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Convert 10-Ingest-OpenSky gold aggregate to Parquet",
+          "comments": "",
+          "instanceIdentifier": "105b1fae-01a2-1000-0594-f09196e4f25d"
+        },
+        "destination": {
+          "id": "fe40aa27-edcd-3987-a650-608dbbdf928a",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Write 10-Ingest-OpenSky gold Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "105b1fc9-01a2-1000-9f59-a2179a8dd7ed"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "531f9cd4-0f41-367a-98c6-a67cf5605726",
+        "instanceIdentifier": "10197231-01a2-1000-e366-447782ac5073",
+        "name": "Live retry failure",
+        "source": {
+          "id": "ac5a2172-e659-32a4-9714-9c4dc0416e9f",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry OpenSky live request",
+          "comments": "",
+          "instanceIdentifier": "101971d4-01a2-1000-9c56-4dae6bbb9b6d"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "ed122925-abe5-3b6a-903d-3d196ff1c093",
+        "instanceIdentifier": "0fe4afac-01a2-1000-cf48-4b20256f7044",
+        "name": "Database retry loop",
+        "source": {
+          "id": "77eeb994-01b2-3703-bf84-61197151ec17",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry flight database write",
+          "comments": "",
+          "instanceIdentifier": "0fe4aece-01a2-1000-6863-0a649ae5c47f"
+        },
+        "destination": {
+          "id": "51354f7a-e7a2-3032-939b-fdcef34379ba",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Upsert latest flights",
+          "comments": "",
+          "instanceIdentifier": "0fe4aea7-01a2-1000-d6c9-3da370c8ec77"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "0bf62c6a-575f-3597-8f3f-f02976a55cbc",
+        "instanceIdentifier": "105b1fff-01a2-1000-deb8-2aec9714a018",
+        "source": {
+          "id": "7912a3fd-b90e-39b8-9a31-e1f9820f6055",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Aggregate 10-Ingest-OpenSky for gold",
+          "comments": "",
+          "instanceIdentifier": "105b1f8e-01a2-1000-44c1-7fe5d4a8c42f"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "724753d3-5d37-3010-8067-7600a0584b47",
+        "instanceIdentifier": "10361952-01a2-1000-9491-2902b8e2175e",
+        "name": "Enriched aircraft",
+        "source": {
+          "id": "55fac09c-8189-35cf-9108-5721082afefb",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Enrich aircraft continent",
+          "comments": "",
+          "instanceIdentifier": "1034afc2-01a2-1000-a9a2-aafcdf45cfa5"
+        },
+        "destination": {
+          "id": "84fe5e40-c306-3e81-a8dc-461e82d0ec3e",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Shape flight records",
+          "comments": "",
+          "instanceIdentifier": "0fe4ae86-01a2-1000-908d-c4311ec6237f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "50e34a96-9c83-3f02-9035-ae19a1cc8c4d",
+        "instanceIdentifier": "1019723b-01a2-1000-1bd1-a5a45c142d16",
+        "name": "Live retry retries_exceeded",
+        "source": {
+          "id": "ac5a2172-e659-32a4-9714-9c4dc0416e9f",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry OpenSky live request",
+          "comments": "",
+          "instanceIdentifier": "101971d4-01a2-1000-9c56-4dae6bbb9b6d"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "fb93b451-00a4-3b3d-87e7-a0f7a8b5b33d",
+        "instanceIdentifier": "10543682-01a2-1000-e986-49c7cdebb2ee",
+        "source": {
+          "id": "3b415f5c-81d4-328c-9764-44ed80682d3e",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Convert 10-Ingest-OpenSky records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "1054362f-01a2-1000-e8d1-0e0b16c2e5d7"
+        },
+        "destination": {
+          "id": "8feb18a7-1020-3fae-b629-b4c7aecd9b9b",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Write 10-Ingest-OpenSky silver Parquet to ADLS",
+          "comments": "",
+          "instanceIdentifier": "10543650-01a2-1000-d1ad-8206eb6b5c32"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "9f5c1597-2b82-358c-b927-5ddb1c728398",
+        "instanceIdentifier": "105a0d61-01a2-1000-4613-ae7a28872015",
+        "source": {
+          "id": "a928cfcc-d2bc-3258-8350-f4f17fe76bf2",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Serialize opensky pipeline metric",
+          "comments": "",
+          "instanceIdentifier": "105a0c9d-01a2-1000-b864-f1e3c3d9c85d"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "d8da051a-ad64-3fce-b676-d2af7d2a0c87",
+        "instanceIdentifier": "105a0d26-01a2-1000-3079-fe0460637adb",
+        "source": {
+          "id": "6fc8de34-c38e-3c39-868d-5ac3205f2cf5",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Count opensky source records",
+          "comments": "",
+          "instanceIdentifier": "105a0c64-01a2-1000-a1ee-b45497aea257"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "e9691f56-9eef-3cf6-970e-02319b0befb0",
+        "instanceIdentifier": "0fe4af8f-01a2-1000-a94a-fe81d49d91f9",
+        "name": "Record errors",
+        "source": {
+          "id": "84fe5e40-c306-3e81-a8dc-461e82d0ec3e",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Shape flight records",
+          "comments": "",
+          "instanceIdentifier": "0fe4ae86-01a2-1000-908d-c4311ec6237f"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "71ae0fde-38dc-3fb9-a382-105e48985d44",
+        "instanceIdentifier": "0fe4af06-01a2-1000-d3dc-f9e9f7d07cd0",
+        "name": "Choose source",
+        "source": {
+          "id": "55d115ef-800b-3ece-8bc1-8e1ea9a7bc38",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Set OpenSky source URL",
+          "comments": "",
+          "instanceIdentifier": "0fe4ac89-01a2-1000-8da6-94a21bc41492"
+        },
+        "destination": {
+          "id": "819a4262-0812-3ff2-b7be-f2e1a7895b5d",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Select replay or live",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad21-01a2-1000-4f13-ee4aebf1f2de"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "1de55f26-abd4-3d00-adbe-d5e0e18423a8",
+        "instanceIdentifier": "0fe4af3a-01a2-1000-9fc1-32899539ea24",
+        "name": "HTTP Failure",
+        "source": {
+          "id": "d55a046c-98d4-3832-88de-0fe6624a09b7",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky replay states",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad55-01a2-1000-ddd9-7e04d2f27119"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "c7ee4f62-c40f-379d-8bf5-b5dc145171cc",
+        "instanceIdentifier": "0fe4af78-01a2-1000-168e-771044d4f25a",
+        "name": "Jolt errors",
+        "source": {
+          "id": "9b494c8e-9091-3cfe-af0c-1793d3417985",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Normalize OpenSky state arrays",
+          "comments": "",
+          "instanceIdentifier": "0fe4adc3-01a2-1000-a472-e3a6faae6333"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "bfde7d11-3cb9-3866-b025-0fdca1f1391d",
+        "instanceIdentifier": "0fe4aefb-01a2-1000-cdf5-1f5c94292cfe",
+        "name": "Poll setup",
+        "source": {
+          "id": "ed06766b-238d-3819-9877-8d1c0259040f",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Generate OpenSky poll",
+          "comments": "",
+          "instanceIdentifier": "0fe4ac58-01a2-1000-2d13-834e4a465570"
+        },
+        "destination": {
+          "id": "55d115ef-800b-3ece-8bc1-8e1ea9a7bc38",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Set OpenSky source URL",
+          "comments": "",
+          "instanceIdentifier": "0fe4ac89-01a2-1000-8da6-94a21bc41492"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "86ad3ddb-67a7-3d0f-b45c-61ee7681c6a9",
+        "instanceIdentifier": "10543672-01a2-1000-0fc4-4223d5b3bac4",
+        "source": {
+          "id": "84fe5e40-c306-3e81-a8dc-461e82d0ec3e",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Shape flight records",
+          "comments": "",
+          "instanceIdentifier": "0fe4ae86-01a2-1000-908d-c4311ec6237f"
+        },
+        "destination": {
+          "id": "3b415f5c-81d4-328c-9764-44ed80682d3e",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Convert 10-Ingest-OpenSky records to Parquet",
+          "comments": "",
+          "instanceIdentifier": "1054362f-01a2-1000-e8d1-0e0b16c2e5d7"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "flights"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "40ef5d24-b255-3f80-bec3-da8430a7c8d8",
+        "instanceIdentifier": "105b1fe5-01a2-1000-106c-a223e8c927f1",
+        "source": {
+          "id": "84fe5e40-c306-3e81-a8dc-461e82d0ec3e",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Shape flight records",
+          "comments": "",
+          "instanceIdentifier": "0fe4ae86-01a2-1000-908d-c4311ec6237f"
+        },
+        "destination": {
+          "id": "7912a3fd-b90e-39b8-9a31-e1f9820f6055",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Aggregate 10-Ingest-OpenSky for gold",
+          "comments": "",
+          "instanceIdentifier": "105b1f8e-01a2-1000-44c1-7fe5d4a8c42f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "flights"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "38944718-423b-39c2-9eae-b89a58f8fd2a",
+        "instanceIdentifier": "0fe4af44-01a2-1000-846d-49f211042608",
+        "name": "HTTP No Retry",
+        "source": {
+          "id": "d55a046c-98d4-3832-88de-0fe6624a09b7",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky replay states",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad55-01a2-1000-ddd9-7e04d2f27119"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "No Retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "660a39db-61a0-360f-810b-2478279d5dbb",
+        "instanceIdentifier": "0fe4af30-01a2-1000-f444-66ae12678885",
+        "name": "HTTP retry",
+        "source": {
+          "id": "d55a046c-98d4-3832-88de-0fe6624a09b7",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky replay states",
+          "comments": "",
+          "instanceIdentifier": "0fe4ad55-01a2-1000-ddd9-7e04d2f27119"
+        },
+        "destination": {
+          "id": "9caae302-b125-3fe0-a737-799d99072707",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry OpenSky request",
+          "comments": "",
+          "instanceIdentifier": "0fe4ada2-01a2-1000-78ea-ce95184857f4"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "Retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "3cf6f620-9bd3-35d9-971b-7dc2cf36cff3",
+        "instanceIdentifier": "1017bdd6-01a2-1000-a59c-3cfe919b2f41",
+        "name": "opensky archive error",
+        "source": {
+          "id": "703be035-c59d-3548-94d8-b29ef4300917",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Gzip opensky raw response",
+          "comments": "",
+          "instanceIdentifier": "1017bd7c-01a2-1000-96da-fa081aeb20e4"
+        },
+        "destination": {
+          "id": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "d65af75d-da30-3d34-b73c-cf0751347287",
+        "instanceIdentifier": "1019721a-01a2-1000-4185-9d3ab2f5d71b",
+        "name": "Live HTTP No Retry",
+        "source": {
+          "id": "1075767a-9398-3ef0-a8eb-49f50e927d77",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Fetch OpenSky live states",
+          "comments": "",
+          "instanceIdentifier": "1019717b-01a2-1000-7e33-4aeffa09ad7f"
+        },
+        "destination": {
+          "id": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+          "type": "FUNNEL",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "No Retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "f22289ce-41a2-3e34-a3c3-24bae3f27500",
+        "instanceIdentifier": "0fe4af99-01a2-1000-4a76-df8922471963",
+        "name": "Database retry",
+        "source": {
+          "id": "51354f7a-e7a2-3032-939b-fdcef34379ba",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Upsert latest flights",
+          "comments": "",
+          "instanceIdentifier": "0fe4aea7-01a2-1000-d6c9-3da370c8ec77"
+        },
+        "destination": {
+          "id": "77eeb994-01b2-3703-bf84-61197151ec17",
+          "type": "PROCESSOR",
+          "groupId": "4b90145a-b974-3674-befb-262c70f4bd2c",
+          "name": "Retry flight database write",
+          "comments": "",
+          "instanceIdentifier": "0fe4aece-01a2-1000-6863-0a649ae5c47f"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      }
+    ],
+    "labels": [],
+    "funnels": [
+      {
+        "identifier": "a4fa7ef9-4da5-33d4-8644-15752186cb00",
+        "instanceIdentifier": "0fe4aef2-01a2-1000-0191-ba6ef3c35224",
+        "position": {
+          "x": 680.0,
+          "y": 180.0
+        },
+        "componentType": "FUNNEL",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      },
+      {
+        "identifier": "f43d04cc-371c-3ecf-81ff-25c37f246d26",
+        "instanceIdentifier": "0fe4aee9-01a2-1000-163b-f3317a808908",
+        "position": {
+          "x": 1120.0,
+          "y": 260.0
+        },
+        "componentType": "FUNNEL",
+        "groupIdentifier": "4b90145a-b974-3674-befb-262c70f4bd2c"
+      }
+    ],
+    "controllerServices": [],
+    "parameterContextName": "events-params",
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "INHERITED",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP"
+  },
+  "externalControllerServices": {
+    "ca198f92-322f-398c-8260-a51e6a441c3b": {
+      "identifier": "ca198f92-322f-398c-8260-a51e6a441c3b",
+      "name": "Events database dialect"
+    },
+    "2e6a6dab-d16f-3060-8301-0aef2e32a1d8": {
+      "identifier": "2e6a6dab-d16f-3060-8301-0aef2e32a1d8",
+      "name": "Events Parquet writer"
+    },
+    "63d366b1-80f3-3d05-8750-4ebb5bfe436a": {
+      "identifier": "63d366b1-80f3-3d05-8750-4ebb5bfe436a",
+      "name": "OpenSky country to continent lookup"
+    },
+    "2b38dac5-adb3-36dc-91ab-96eacfc29a8d": {
+      "identifier": "2b38dac5-adb3-36dc-91ab-96eacfc29a8d",
+      "name": "Events PostgreSQL pool"
+    },
+    "7fb11a70-2ad1-3f60-a188-fa1923802209": {
+      "identifier": "7fb11a70-2ad1-3f60-a188-fa1923802209",
+      "name": "Events JSON reader"
+    },
+    "697cd539-e1cb-391a-9716-cba2f512e193": {
+      "identifier": "697cd539-e1cb-391a-9716-cba2f512e193",
+      "name": "OpenSky OAuth2 token provider"
+    },
+    "9877c7ac-3784-3c91-95f8-c33f37fa8016": {
+      "identifier": "9877c7ac-3784-3c91-95f8-c33f37fa8016",
+      "name": "Events ADLS Gen2 credentials"
+    },
+    "e3188737-953a-3bf4-8e9c-e5aaf33e545e": {
+      "identifier": "e3188737-953a-3bf4-8e9c-e5aaf33e545e",
+      "name": "Events JSON writer"
+    }
+  },
+  "parameterContexts": {
+    "events-params": {
+      "name": "events-params",
+      "parameters": [
+        {
+          "name": "pg.password",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.account.name",
+          "sensitive": true,
+          "provided": false,
+          "value": "nifistorage1"
+        },
+        {
+          "name": "firms.map.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "usgs.feed",
+          "sensitive": false,
+          "provided": false,
+          "value": "all_hour.geojson"
+        },
+        {
+          "name": "opensky.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://opensky-network.org/api"
+        },
+        {
+          "name": "alert.function.key",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "firms.area",
+          "sensitive": false,
+          "provided": false,
+          "value": "world"
+        },
+        {
+          "name": "firms.source",
+          "sensitive": false,
+          "provided": false,
+          "value": "VIIRS_SNPP_NRT"
+        },
+        {
+          "name": "openmeteo.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://api.open-meteo.com/v1/forecast"
+        },
+        {
+          "name": "quake.alert.min.mag",
+          "sensitive": false,
+          "provided": false,
+          "value": "5.5"
+        },
+        {
+          "name": "opensky.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "pg.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "jdbc:postgresql://postgres:5432/events"
+        },
+        {
+          "name": "opensky.token.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
+        },
+        {
+          "name": "usgs.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary"
+        },
+        {
+          "name": "adls.tenant.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.id",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "adls.client.secret",
+          "sensitive": true,
+          "provided": false
+        },
+        {
+          "name": "opensky.client.id",
+          "sensitive": false,
+          "provided": false,
+          "value": "amine_777-api-client"
+        },
+        {
+          "name": "pg.user",
+          "sensitive": false,
+          "provided": false,
+          "value": "nifi_writer"
+        },
+        {
+          "name": "archive.enabled",
+          "sensitive": false,
+          "provided": false,
+          "value": "true"
+        },
+        {
+          "name": "firms.base.url",
+          "sensitive": false,
+          "provided": false,
+          "value": "http://mock-api:9000/firms-live"
+        },
+        {
+          "name": "alert.function.url",
+          "sensitive": false,
+          "provided": false,
+          "value": ""
+        }
+      ],
+      "inheritedParameterContexts": [],
+      "componentType": "PARAMETER_CONTEXT"
+    }
+  },
+  "flowEncodingVersion": "1.0",
+  "parameterProviders": {},
+  "latest": false
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "test-quake",
+    "mag": 7.2,
+    "mag_type": "mww",
+    "place": "Strait of Gibraltar",
+    "event_time_epoch_ms": 1700000000000,
+    "updated_epoch_ms": 1700000001000,
+    "tsunami": 1,
+    "significance": 1500,
+    "url": "https://example.org",
+    "longitude": -5.6,
+    "latitude": 36.0,
+    "depth_km": 10.0
+  }
+]
